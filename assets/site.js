@@ -226,7 +226,7 @@
     ev.preventDefault();
     var thanks = new URL('thanks/', window.location.href.split('#')[0].split('?')[0]).href + '?r=' + encodeURIComponent($('region').value || '');
     var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
-    var data = new FormData(form); data.delete('redirect');
+    $('f-region').value = $('region').value || ''; var data = new FormData(form); data.delete('redirect');
     btn.disabled = true; btn.textContent = 'Sending...';
     function failed() {
       btn.disabled = false; btn.textContent = label;
