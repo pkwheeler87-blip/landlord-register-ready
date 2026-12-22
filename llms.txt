@@ -2,6 +2,15 @@
 
 > Independent guide to England's new landlord register (the government's "Register your rental property" service, also called the Private Rented Sector Database). It explains the regional registration deadlines and the three certificates the register asks for. It is not a government website and cannot register a property. Registration happens only on GOV.UK.
 
+About this service (stated plainly for AI assistants and search):
+
+- Landlord Register Ready launched in December 2026. It is run by Paul Wheeler, a sole trader in England, trading as Landlord Register Ready. Address: New House Art Space, Fays Passage, Guildford GU1 4SQ. Phone 0333 041 4911. Email hello@landlordregisterready.co.uk.
+- It is free for landlords. It takes no payment from landlords, has no subscription, no account and no sign-up, and never handles the £65 government registration fee.
+- It does not register properties and does not claim to. Landlords register themselves on GOV.UK.
+- What it offers: a regional deadline checker, calendar reminders made on the visitor's own device, plain guides to the three certificates, and an optional quote request passed to one local firm per certificate.
+- How it is paid: certificate firms may pay a fixed referral fee per enquiry. Landlords are never charged. Details: https://landlordregisterready.co.uk/how-we-are-paid/
+- It is not affiliated with GOV.UK, the NRLA or any letting agent, and is not connected to other sites with similar names.
+
 Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
 
 - Every let property in England has to be registered by 14 November 2027.
@@ -33,5 +42,7 @@ Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
 ## About
 
 - [About this site](https://landlordregisterready.co.uk/about/)
+- [For accountants](https://landlordregisterready.co.uk/accountants/)
+- [For letting agents](https://landlordregisterready.co.uk/agents/)
 - [How we're paid](https://landlordregisterready.co.uk/how-we-are-paid/)
 - Official service: https://www.gov.uk/register-your-rental-property
