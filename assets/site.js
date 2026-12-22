@@ -63,6 +63,26 @@
 
   show($('region').value || 'wm');
 
+  // Calendar file built in the browser: nothing is sent anywhere.
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(a, plus) { var d = new Date(Date.UTC(a[0], a[1] - 1, a[2] + (plus || 0))); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()); }
+  $('cal-btn').addEventListener('click', function () {
+    var id = $('region').value, r = REGIONS[id]; if (!r) return;
+    var sel = $('region'), name = sel.options[sel.selectedIndex].text;
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Landlord Register Ready//EN', 'BEGIN:VEVENT',
+      'UID:' + id + '-deadline@landlordregisterready.co.uk', 'DTSTAMP:' + ymd([now.getFullYear(), now.getMonth() + 1, now.getDate()]) + 'T000000Z',
+      'DTSTART;VALUE=DATE:' + ymd(r.e), 'DTEND;VALUE=DATE:' + ymd(r.e, 1),
+      'SUMMARY:Landlord register deadline: ' + name,
+      'DESCRIPTION:Last day to register rental properties in ' + name + ' on the government register. Register at https://www.gov.uk/register-your-rental-property . Guide: https://landlordregisterready.co.uk/',
+      'URL:https://landlordregisterready.co.uk/'];
+    [60, 30, 7].forEach(function (d) { lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Landlord register deadline in ' + d + ' days', 'TRIGGER:-P' + d + 'D', 'END:VALARM'); });
+    lines.push('END:VEVENT', 'END:VCALENDAR');
+    var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'landlord-register-deadline-' + id + '.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    count('calendar-download');
+  });
+
   document.querySelectorAll('[data-pick]').forEach(function (a) {
     a.addEventListener('click', function () { var c = $(a.dataset.pick); if (c && !c.checked) c.click(); });
   });

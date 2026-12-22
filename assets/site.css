@@ -134,3 +134,6 @@ footer.site strong{color:var(--ink)}
 .assure ol{margin:0 0 10px;padding-left:20px}
 .assure li{margin:5px 0}
 .assure p{margin:0;font-size:15px;color:var(--muted)}
+
+.cal{margin-top:14px;background:transparent;color:var(--brand);font:600 16px var(--body);padding:10px 14px;border:2px solid var(--brand);border-radius:8px;cursor:pointer}
+.cal-note{margin:8px 0 0;font-size:14px;color:var(--muted)}
