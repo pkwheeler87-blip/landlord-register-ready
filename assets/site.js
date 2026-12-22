@@ -67,6 +67,19 @@
     a.addEventListener('click', function () { var c = $(a.dataset.pick); if (c && !c.checked) c.click(); });
   });
 
+
+  // Anonymous counters: running totals only, no cookies, nothing about the visitor.
+  function count(key) {
+    try { fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/' + key, { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
+  }
+  count('home-view');
+  if (window.location.hash === '#get-certificates') count('quote-arrival');
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a') : null; if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.slice(-17) === '#get-certificates') count('quote-click');
+    else if (h.indexOf('mailto:') === 0) count('email-click');
+  });
   var form = $('enquiry'), errors = $('errors'), notice = $('notice');
   form.addEventListener('submit', function (ev) {
     var problems = [];
@@ -87,6 +100,7 @@
       return;
     }
     errors.style.display = 'none';
+    count('form-attempt');
     // Until a real Web3Forms access key is set, say so plainly and send nothing.
     if ($('f-key').value === 'WEB3FORMS_ACCESS_KEY') {
       ev.preventDefault();
