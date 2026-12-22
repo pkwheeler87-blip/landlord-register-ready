@@ -139,3 +139,4 @@ footer.site strong{color:var(--ink)}
 .cal-note{margin:8px 0 0;font-size:14px;color:var(--muted)}
 
 .tl-remind{margin:22px 0 6px}.cal.solid{margin-top:0;background:var(--brand);color:#fff;font-size:17px;padding:13px 20px}
+.ready{margin:18px 0 8px;padding:16px 18px;background:#fff;border:1px solid var(--line,#d5dedb);border-radius:10px}.ready-q{margin:0 0 12px}.ready-btns{display:flex;gap:10px;flex-wrap:wrap}.ready-btns button{font:600 16px var(--body);padding:11px 18px;min-height:44px;border:2px solid var(--brand);border-radius:8px;background:transparent;color:var(--brand);cursor:pointer}.ready-btns button[aria-pressed=true]{background:var(--brand);color:#fff}.ready-a{margin:12px 0 0}

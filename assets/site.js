@@ -92,6 +92,18 @@
     count('calendar-download'); if (src) count(src);
   }
   $('cal-btn').addEventListener('click', function () { makeReminder(); });
+  var ready = $('ready');
+  if (ready) ready.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var a = b.dataset.a, out = $('ready-a');
+      ready.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      out.innerHTML = a === 'yes'
+        ? 'Good. Create your reminder above and you are set.'
+        : 'Check the date on each one before your window closes. <a href="#certificates">See what each certificate is and how long it lasts</a>.';
+      out.hidden = false;
+      count('ready-' + a);
+    });
+  });
   if ($('cal-btn-2')) $('cal-btn-2').addEventListener('click', function () { makeReminder('reminder-button'); });
 
   document.querySelectorAll('[data-pick]').forEach(function (a) {
