@@ -197,7 +197,20 @@
       notice.style.display = 'block'; notice.focus();
       return;
     }
-    // Send the visitor back to this site's thank-you page, whatever address it is served from.
-    $('f-redirect').value = new URL('thanks/', window.location.href.split('#')[0]).href;
+    // Send in the background so a failure can be shown here instead of on a bare error page.
+    ev.preventDefault();
+    var thanks = new URL('thanks/', window.location.href.split('#')[0]).href;
+    var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
+    var data = new FormData(form); data.delete('redirect');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    function failed() {
+      btn.disabled = false; btn.textContent = label;
+      notice.innerHTML = '<strong>Sorry, that did not send.</strong> Nothing has been stored. Please email <a href="mailto:hello@landlordregisterready.co.uk">hello@landlordregisterready.co.uk</a> with your postcode and the certificates you need.';
+      notice.style.display = 'block'; notice.focus(); count('form-failed');
+    }
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) { if (j && j.success) { count('form-sent'); window.location.href = thanks; } else { window.__lrrFormError = j && j.message; failed(); } })
+      .catch(failed);
   });
 })();
