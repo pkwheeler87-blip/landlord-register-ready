@@ -137,3 +137,5 @@ footer.site strong{color:var(--ink)}
 
 .cal{margin-top:14px;background:transparent;color:var(--brand);font:600 16px var(--body);padding:10px 14px;border:2px solid var(--brand);border-radius:8px;cursor:pointer}
 .cal-note{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+.tl-remind{margin:22px 0 6px}.cal.solid{margin-top:0;background:var(--brand);color:#fff;font-size:17px;padding:13px 20px}

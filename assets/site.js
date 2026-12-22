@@ -47,6 +47,7 @@
     $('r-window').textContent = long.format(utc(r.s)) + ' to ' + long.format(utc(r.e));
     $('r-where').textContent = r.where + (st.k === 'soon' ? ' You can register early.' : '');
     $('region').value = id;
+    var b2 = $('cal-btn-2'); if (b2) b2.textContent = 'Create a reminder for ' + $('region').options[$('region').selectedIndex].text;
     document.querySelectorAll('#timeline .row').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.r === id ? 'true' : 'false');
     });
@@ -74,7 +75,7 @@
   // Calendar file built in the browser: nothing is sent anywhere.
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(a, plus) { var d = new Date(Date.UTC(a[0], a[1] - 1, a[2] + (plus || 0))); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()); }
-  $('cal-btn').addEventListener('click', function () {
+  function makeReminder(src) {
     var id = $('region').value, r = REGIONS[id]; if (!r) return;
     var sel = $('region'), name = sel.options[sel.selectedIndex].text;
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Landlord Register Ready//EN', 'BEGIN:VEVENT',
@@ -88,8 +89,10 @@
     var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'landlord-register-deadline-' + id + '.ics';
     document.body.appendChild(a); a.click(); a.remove();
-    count('calendar-download');
-  });
+    count('calendar-download'); if (src) count(src);
+  }
+  $('cal-btn').addEventListener('click', function () { makeReminder(); });
+  if ($('cal-btn-2')) $('cal-btn-2').addEventListener('click', function () { makeReminder('reminder-button'); });
 
   document.querySelectorAll('[data-pick]').forEach(function (a) {
     a.addEventListener('click', function () { var c = $(a.dataset.pick); if (c && !c.checked) c.click(); });
