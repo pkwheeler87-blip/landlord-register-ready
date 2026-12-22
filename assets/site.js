@@ -57,10 +57,7 @@
   document.querySelectorAll('#timeline .row').forEach(function (b) {
     var stt = status(REGIONS[b.dataset.r]);
     if (stt.k === 'closed') b.classList.add('closed');
-    var tag = document.createElement('em');
-    tag.className = 'st ' + stt.k;
-    tag.textContent = stt.k === 'open' ? 'Open now' : stt.k === 'soon' ? 'Not open yet' : 'Closed';
-    b.appendChild(tag);
+    if (stt.k === 'open') b.classList.add('open');
     b.addEventListener('click', function () { show(b.dataset.r); });
   });
 
