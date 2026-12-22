@@ -39,6 +39,18 @@ Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
 - [Electrical safety report (EICR)](https://landlordregisterready.co.uk/certificates/electrical-safety/)
 - [Energy Performance Certificate (EPC)](https://landlordregisterready.co.uk/certificates/epc/)
 
+## Questions answered
+
+- [Do I need to register on the landlord register?](https://landlordregisterready.co.uk/questions/do-i-need-to-register/): Yes, if you are a private landlord renting out a property in England that is occupied by tenants on an assured or regulated tenancy. That includes companies and other organisations, and landlords who live outside the UK.
+- [Can my letting agent register my rental property for me?](https://landlordregisterready.co.uk/questions/can-my-letting-agent-register-for-me/): Not all of it. You have to start every registration yourself and you have to pay the fee yourself. Once that is done, your agent can add the tenancy and safety details for you.
+- [What if I do not have a certificate when I register?](https://landlordregisterready.co.uk/questions/what-if-a-certificate-is-missing/): You can register the property first and add the safety and tenancy information within 28 days. If it is still missing after 28 days, the registration may be deactivated, which could put you in breach of the requirement to have an active registration.
+- [Do I need a gas safety certificate if my rental has no gas?](https://landlordregisterready.co.uk/questions/no-gas-supply/): No. The register asks for a gas safety certificate only if the property has a gas supply. You still need the electrical safety report and the EPC.
+- [How much does it cost to register a rental property?](https://landlordregisterready.co.uk/questions/how-much-does-it-cost/): It costs £65 per property per year. Registering yourself as a landlord is free. During the rollout the first fee is reduced pro rata, so registering early costs less.
+- [Do limited companies have to register rental properties?](https://landlordregisterready.co.uk/questions/do-company-landlords-register/): Yes. A company that lets residential property in England registers as an organisation landlord, and registers each let property, by the same regional deadlines as individual landlords.
+- [Do I need to register an empty rental property?](https://landlordregisterready.co.uk/questions/empty-property/): Not during the rollout. Until 14 November 2027 you only have to register properties that are let now, or that become let during that period. Registering unoccupied properties before advertising them is a future requirement that is not yet in force.
+- [What happens if I do not register my rental property?](https://landlordregisterready.co.uk/questions/what-happens-if-i-dont-register/): You can be fined up to £7,000 for failing to register yourself or your property. Giving false information, or repeated breaches, can mean a fine of up to £40,000 or prosecution.
+- [Can I register my rental property before my region opens?](https://landlordregisterready.co.uk/questions/can-i-register-early/): Yes. You can register a property before its region's start date. If you have properties in several regions you can register them together, as long as none is registered after its own region's deadline.
+
 ## About
 
 - [About this site](https://landlordregisterready.co.uk/about/)
