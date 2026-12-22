@@ -95,6 +95,10 @@
     if (opts.deadline) { kinds.push('deadline'); ev.push(vevent({ uid: id + '-deadline', d: r.e, title: 'Landlord register deadline: ' + name,
       text: 'Last day to register rental properties in ' + name + ' on the government register. Register at https://www.gov.uk/register-your-rental-property . Guide: ' + SITE,
       url: SITE, alarms: [60, 30, 7] })); }
+    if (opts.deadline && !opts.reg) { kinds.push('annual'); var y1 = [r.e[0] + 1, r.e[1], r.e[2]];
+      ev.push(vevent({ uid: id + '-annual-check', d: y1, yearly: true, title: 'Landlord register: yearly check',
+      text: 'About a year since your regional registration deadline. Your registration renews yearly, on the date you registered, and a gas safety check is needed every 12 months. Check your renewal on GOV.UK: https://www.gov.uk/register-your-rental-property . Check your certificates and get renewal quotes: ' + SITE + '?src=renew-annual#get-certificates',
+      url: SITE + '?src=renew-annual#get-certificates', alarms: [30, 7] })); }
     if (opts.reg) { kinds.push('reg'); var a1 = [opts.reg[0] + 1, opts.reg[1], opts.reg[2]];
       ev.push(vevent({ uid: 'reg-renewal-' + ymd(a1), d: a1, yearly: true, title: 'Landlord register: yearly renewal due',
       text: 'Your registration on the government landlord register is due for its yearly renewal around now. Renew on GOV.UK: https://www.gov.uk/register-your-rental-property . Check your certificates are still in date: ' + SITE + '?src=renew-reg',
@@ -149,7 +153,7 @@
       msg.hidden = false;
     });
   }
-  var rs = /[?&]src=renew-(reg|gas|elec|epc)(?:&|$|#)/.exec(window.location.search + '&');
+  var rs = /[?&]src=renew-(reg|gas|elec|epc|annual)(?:&|$|#)/.exec(window.location.search + '&');
   if (rs) count('return-' + rs[1]);
 
   document.querySelectorAll('[data-pick]').forEach(function (a) {
