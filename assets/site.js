@@ -163,6 +163,8 @@
   }
   count('home-view');
   if (/[?&]src=acct(?:&|$)/.test(window.location.search)) count('accountant-scan');
+  if (/[?&]src=agent(?:&|$)/.test(window.location.search)) count('agent-scan');
+  if (/[?&]src=news(?:&|$)/.test(window.location.search)) count('newsletter-visit');
   if (window.location.hash === '#get-certificates') count('quote-arrival');
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('a') : null; if (!a) return;
