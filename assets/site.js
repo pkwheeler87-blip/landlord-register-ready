@@ -92,15 +92,15 @@
     count('calendar-download'); if (src) count(src);
   }
   $('cal-btn').addEventListener('click', function () { makeReminder(); });
-  document.querySelectorAll('.check-q').forEach(function (l) { l.addEventListener('click', function () { count('check-to-quote'); }); });
+  document.querySelectorAll('details.how').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) count('how-to-check-open'); }); });
   var ready = $('ready');
   if (ready) ready.querySelectorAll('button').forEach(function (b) {
     b.addEventListener('click', function () {
       var a = b.dataset.a, out = $('ready-a');
       ready.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       out.innerHTML = a === 'yes'
-        ? 'Good. Create your reminder above and you are set.'
-        : 'Check the date on each one before your window closes. <a href="#check">Use the two-minute check below</a>.';
+        ? 'Good. You are ready to register.'
+        : 'Open "How to check yours" on each card below.';
       out.hidden = false;
       count('ready-' + a);
     });
