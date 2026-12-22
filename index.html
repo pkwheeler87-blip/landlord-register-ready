@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://landlordregisterready.co.uk/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261222e">
+<link rel="stylesheet" href="assets/site.css?v=20261222f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Landlord Register Ready", "url": "https://landlordregisterready.co.uk/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official register?", "acceptedAnswer": {"@type": "Answer", "text": "No. The register is the government's Register your rental property service on GOV.UK. This is an independent website that explains the deadlines and helps you get the certificates the register asks for. You always register on GOV.UK yourself."}}, {"@type": "Question", "name": "Does it cost anything to use this site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Landlords pay nothing to us. The firms we refer you to may pay us a fee. See how we're paid."}}, {"@type": "Question", "name": "Do I have to use a firm you suggest?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any Gas Safe registered engineer, qualified electrician or accredited energy assessor can issue the certificates. Use whoever you like."}}, {"@type": "Question", "name": "Can I register before my region's window opens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GOV.UK guidance says you can register a property early, as long as it is done by your region's deadline."}}, {"@type": "Question", "name": "Does this apply in Scotland, Wales or Northern Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "No. This register covers England only. Scotland, Wales and Northern Ireland run their own landlord registration schemes."}}, {"@type": "Question", "name": "Who has to register?", "acceptedAnswer": {"@type": "Answer", "text": "Private landlords in England whose property is let on an assured or regulated tenancy. Joint landlords each register. Check the official guidance for your own situation."}}]}</script>
 </head>
@@ -197,6 +197,9 @@
           <div class="field"><label for="f-postcode" id="f-postcode-l">Postcode of the rental property</label><small>For example B13 8AB</small><input type="text" id="f-postcode" name="property_postcode" autocomplete="off"></div>
           <div class="field"><label for="f-count">How many properties need certificates?</label><select id="f-count" name="number_of_properties"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
           <div class="field full" id="f-more-wrap" hidden><label for="f-more">Postcodes of your other properties</label><small>One per line or separated by commas. We ask one firm to quote for them together.</small><textarea id="f-more" name="other_property_postcodes" rows="3" autocomplete="off"></textarea></div>
+          <div class="field"><label for="f-type">Type of property</label><select id="f-type" name="property_type"><option value="">Choose one</option><option>House</option><option>Flat or maisonette</option><option>Bungalow</option><option>House in multiple occupation (HMO)</option><option>Other</option></select></div>
+          <div class="field"><label for="f-beds">Number of bedrooms</label><select id="f-beds" name="bedrooms"><option value="">Choose one</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+          <div class="field"><label for="f-let">Is it tenanted at the moment?</label><small>Helps the firm arrange access.</small><select id="f-let" name="currently_tenanted"><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
           <fieldset class="field full">
             <legend>Which certificates do you need?</legend>
             <div class="tick"><input type="checkbox" id="c-gas" name="gas_safety" value="Yes"><label for="c-gas">Gas safety certificate</label></div>
@@ -261,6 +264,6 @@
     </nav>
   </div>
 </footer>
-<script src="assets/site.js?v=20261222e" defer></script>
+<script src="assets/site.js?v=20261222f" defer></script>
 </body>
 </html>
