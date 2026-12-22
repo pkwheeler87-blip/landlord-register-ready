@@ -55,7 +55,12 @@
 
   $('region').addEventListener('change', function () { show(this.value); });
   document.querySelectorAll('#timeline .row').forEach(function (b) {
-    if (status(REGIONS[b.dataset.r]).k === 'closed') b.classList.add('closed');
+    var stt = status(REGIONS[b.dataset.r]);
+    if (stt.k === 'closed') b.classList.add('closed');
+    var tag = document.createElement('em');
+    tag.className = 'st ' + stt.k;
+    tag.textContent = stt.k === 'open' ? 'Open now' : stt.k === 'soon' ? 'Not open yet' : 'Closed';
+    b.appendChild(tag);
     b.addEventListener('click', function () { show(b.dataset.r); });
   });
 
