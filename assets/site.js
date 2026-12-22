@@ -61,7 +61,15 @@
   var axisStart = Date.UTC(2026, 11, 1), pos = (today - axisStart) / (365 * DAY);
   if (pos >= 0 && pos <= 1) { var t = $('today'); t.style.left = (pos * 100).toFixed(2) + '%'; t.style.display = 'block'; }
 
-  show($('region').value || 'wm');
+  // A card or QR link can pre-select a region: /?r=wm
+  var qr = (window.location.search.match(/[?&]r=([a-z]{2})(?:&|$)/) || [])[1];
+  if (qr && REGIONS[qr]) {
+    show(qr);
+    if (typeof count === 'function') count('card-scan');
+    var cb = $('cal-btn'); if (cb && cb.scrollIntoView) cb.scrollIntoView({ block: 'center' });
+  } else {
+    show($('region').value || 'wm');
+  }
 
   // Calendar file built in the browser: nothing is sent anywhere.
   function pad(n) { return (n < 10 ? '0' : '') + n; }
