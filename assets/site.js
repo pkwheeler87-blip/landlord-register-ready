@@ -54,6 +54,26 @@
   }
 
   $('region').addEventListener('change', function () { show(this.value); });
+
+  // Postcode lookup: finds the region from the property's postcode using postcodes.io.
+  var PCR = { 'West Midlands': 'wm', 'East of England': 'ee', 'East Midlands': 'em', 'South East': 'se', 'Yorkshire and The Humber': 'yh', 'North West': 'nw', 'North East': 'ne', 'London': 'ln', 'South West': 'sw' };
+  var AREAS = { Birmingham: 'birmingham', Coventry: 'coventry', Dudley: 'dudley', Sandwell: 'sandwell', Solihull: 'solihull', Walsall: 'walsall', Wolverhampton: 'wolverhampton' };
+  if ($('pc-form')) $('pc-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var out = $('pc-out'), raw = $('pc-in').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+    function say(t) { out.textContent = t; out.hidden = false; }
+    if (!/^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/.test(raw)) { say('Enter the full postcode of the rental property, for example B17 8LG.'); return; }
+    say('Looking that up…');
+    fetch('https://api.postcodes.io/postcodes/' + encodeURIComponent(raw)).then(function (r) { return r.json(); }).then(function (d) {
+      var x = d && d.result;
+      if (!x) { say('We could not find that postcode. Check it, or pick your region from the list below.'); return; }
+      if (x.country !== 'England' || !PCR[x.region]) { say(x.postcode + ' is in ' + (x.country || 'another part of the UK') + '. This register covers England only. Scotland, Wales and Northern Ireland have their own schemes.'); return; }
+      var id = PCR[x.region], r = REGIONS[id]; show(id);
+      out.textContent = x.postcode + ' is in ' + (x.admin_district ? x.admin_district + ', ' : '') + x.region + '. Register by ' + long.format(utc(r.e)) + '. ';
+      if (AREAS[x.admin_district]) { var l = document.createElement('a'); l.href = 'areas/' + AREAS[x.admin_district] + '/'; l.textContent = 'What ' + x.admin_district + ' landlords need to know'; out.appendChild(l); }
+      out.hidden = false; count('postcode-lookup');
+    }).catch(function () { say('The lookup is not responding. Pick your region from the list below.'); });
+  });
   document.querySelectorAll('#timeline .row').forEach(function (b) {
     var stt = status(REGIONS[b.dataset.r]);
     if (stt.k === 'closed') b.classList.add('closed');

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://landlordregisterready.co.uk/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261222j">
+<link rel="stylesheet" href="assets/site.css?v=20261222k">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Landlord Register Ready", "url": "https://landlordregisterready.co.uk/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official register?", "acceptedAnswer": {"@type": "Answer", "text": "No. The register is the government's Register your rental property service on GOV.UK. This is an independent website that explains the deadlines and helps you get the certificates the register asks for. You always register on GOV.UK yourself."}}, {"@type": "Question", "name": "Does it cost anything to use this site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Landlords pay nothing to us. The firms we refer you to may pay us a fee. See how we're paid."}}, {"@type": "Question", "name": "Do I have to use a firm you suggest?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any Gas Safe registered engineer, qualified electrician or accredited energy assessor can issue the certificates. Use whoever you like."}}, {"@type": "Question", "name": "Can I register before my region's window opens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GOV.UK guidance says you can register a property early, as long as it is done by your region's deadline."}}, {"@type": "Question", "name": "Does this apply in Scotland, Wales or Northern Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "No. This register covers England only. Scotland, Wales and Northern Ireland run their own landlord registration schemes."}}, {"@type": "Question", "name": "Who has to register?", "acceptedAnswer": {"@type": "Answer", "text": "Private landlords in England whose property is let on an assured or regulated tenancy. Joint landlords each register. Check the official guidance for your own situation."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Landlord Register Ready", "url": "https://landlordregisterready.co.uk/", "description": "Independent, free guide to England's landlord register: regional deadlines, calendar reminders and the certificates needed. Not a government website. Landlords are never charged.", "foundingDate": "2026-12", "founder": {"@type": "Person", "name": "Paul Wheeler"}, "email": "hello@landlordregisterready.co.uk", "telephone": "+443330414911", "address": {"@type": "PostalAddress", "streetAddress": "New House Art Space, Fays Passage", "addressLocality": "Guildford", "postalCode": "GU1 4SQ", "addressCountry": "GB"}, "areaServed": "England"}</script>
@@ -80,6 +80,13 @@
   <div class="wrap">
     <h2>Nine regions, nine deadlines</h2>
     <p class="intro">The register is opening one region at a time. Each region gets a three-month window, and your deadline depends on where the property is, not where you live. You can register early.</p>
+    <form class="pc" id="pc-form" novalidate>
+      <div class="field"><label for="pc-in">Rental property postcode</label>
+        <div class="pc-row"><input type="text" id="pc-in" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="B17 8LG"><button type="submit" class="cal solid" id="pc-btn">Find my deadline</button></div>
+      </div>
+      <p class="pc-out" id="pc-out" role="status" hidden></p>
+      <p class="pc-note">Looked up with postcodes.io, which uses Office for National Statistics data. We do not store the postcode.</p>
+    </form>
     <div class="tl" id="timeline">
       <div class="axis" aria-hidden="true">
         <span style="left:0%">Dec</span><span style="left:8.49%">Jan</span><span style="left:16.99%">Feb</span><span style="left:24.66%">Mar</span><span style="left:33.15%">Apr</span><span style="left:41.37%">May</span><span style="left:49.86%">Jun</span><span style="left:58.08%">Jul</span><span style="left:66.58%">Aug</span><span style="left:75.07%">Sep</span><span style="left:83.29%">Oct</span><span style="left:91.78%">Nov</span>
@@ -269,6 +276,6 @@
     </nav>
   </div>
 </footer>
-<script src="assets/site.js?v=20261222p" defer></script>
+<script src="assets/site.js?v=20261222q" defer></script>
 </body>
 </html>
