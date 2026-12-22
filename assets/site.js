@@ -71,6 +71,7 @@
       var id = PCR[x.region], r = REGIONS[id]; show(id);
       out.textContent = x.postcode + ' is in ' + (x.admin_district ? x.admin_district + ', ' : '') + x.region + '. Register by ' + long.format(utc(r.e)) + '. ';
       if (AREAS[x.admin_district]) { var l = document.createElement('a'); l.href = 'areas/' + AREAS[x.admin_district] + '/'; l.textContent = 'What ' + x.admin_district + ' landlords need to know'; out.appendChild(l); }
+      if ($('f-postcode') && !$('f-postcode').value.trim()) $('f-postcode').value = x.postcode;
       out.hidden = false; count('postcode-lookup');
     }).catch(function () { say('The lookup is not responding. Pick your region from the list below.'); });
   });
