@@ -190,7 +190,11 @@
     var picked = ['c-gas', 'c-elec', 'c-epc'].filter(function (id) { return $(id).checked; });
     if (!name) problems.push('Enter your name.');
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) problems.push('Enter an email address, like name@example.com.');
+    if ($('f-phone').value.replace(/\D/g, '').length < 10) problems.push('Enter a phone number the firm can reach you on.');
     if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(pc)) problems.push('Enter the full postcode of the rental property, like B13 8AB.');
+    if (!$('f-type').value) problems.push('Choose the type of property.');
+    if (!$('f-beds').value) problems.push('Choose the number of bedrooms.');
+    if (!$('f-let').value) problems.push('Say whether the property is tenanted at the moment.');
     if (!picked.length) problems.push('Tick at least one certificate.');
     if (!$('f-consent').checked) problems.push('Tick the box to agree to us passing your details on, or we cannot send your request.');
     if (problems.length) {
