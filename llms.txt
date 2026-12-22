@@ -1,0 +1,37 @@
+# Landlord Register Ready
+
+> Independent guide to England's new landlord register (the government's "Register your rental property" service, also called the Private Rented Sector Database). It explains the regional registration deadlines and the three certificates the register asks for. It is not a government website and cannot register a property. Registration happens only on GOV.UK.
+
+Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
+
+- Every let property in England has to be registered by 14 November 2027.
+- The register opens region by region. Each region has a three-month window and landlords can register early.
+- Deadlines by region: West Midlands 14 March 2027; East of England 14 April 2027; East Midlands 14 May 2027; South East 14 June 2027; Yorkshire and the Humber 14 July 2027; North West 14 August 2027; North East 14 September 2027; London 14 October 2027; South West 14 November 2027.
+- The deadline depends on where the property is, not where the landlord lives.
+- Registering as a landlord is free. Each property costs £65 a year, pro rata during the rollout.
+- Evidence needed: a gas safety certificate (every 12 months, if there is a gas supply), an electrical safety report or EICR (at least every 5 years), and an Energy Performance Certificate (valid 10 years, rated E or better).
+- Penalties: up to £7,000 for failing to register; up to £40,000 or prosecution for false information or repeated breaches.
+
+## Deadlines by region
+
+- [West Midlands](https://landlordregisterready.co.uk/deadlines/west-midlands/)
+- [East of England](https://landlordregisterready.co.uk/deadlines/east-of-england/)
+- [East Midlands](https://landlordregisterready.co.uk/deadlines/east-midlands/)
+- [South East](https://landlordregisterready.co.uk/deadlines/south-east/)
+- [Yorkshire and the Humber](https://landlordregisterready.co.uk/deadlines/yorkshire-and-the-humber/)
+- [North West](https://landlordregisterready.co.uk/deadlines/north-west/)
+- [North East](https://landlordregisterready.co.uk/deadlines/north-east/)
+- [London](https://landlordregisterready.co.uk/deadlines/london/)
+- [South West](https://landlordregisterready.co.uk/deadlines/south-west/)
+
+## Certificates
+
+- [Gas safety certificate](https://landlordregisterready.co.uk/certificates/gas-safety/)
+- [Electrical safety report (EICR)](https://landlordregisterready.co.uk/certificates/electrical-safety/)
+- [Energy Performance Certificate (EPC)](https://landlordregisterready.co.uk/certificates/epc/)
+
+## About
+
+- [About this site](https://landlordregisterready.co.uk/about/)
+- [How we're paid](https://landlordregisterready.co.uk/how-we-are-paid/)
+- Official service: https://www.gov.uk/register-your-rental-property
