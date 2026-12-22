@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://landlordregisterready.co.uk/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261222e">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Landlord Register Ready", "url": "https://landlordregisterready.co.uk/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official register?", "acceptedAnswer": {"@type": "Answer", "text": "No. The register is the government's Register your rental property service on GOV.UK. This is an independent website that explains the deadlines and helps you get the certificates the register asks for. You always register on GOV.UK yourself."}}, {"@type": "Question", "name": "Does it cost anything to use this site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Landlords pay nothing to us. The firms we refer you to may pay us a fee. See how we're paid."}}, {"@type": "Question", "name": "Do I have to use a firm you suggest?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any Gas Safe registered engineer, qualified electrician or accredited energy assessor can issue the certificates. Use whoever you like."}}, {"@type": "Question", "name": "Can I register before my region's window opens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GOV.UK guidance says you can register a property early, as long as it is done by your region's deadline."}}, {"@type": "Question", "name": "Does this apply in Scotland, Wales or Northern Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "No. This register covers England only. Scotland, Wales and Northern Ireland run their own landlord registration schemes."}}, {"@type": "Question", "name": "Who has to register?", "acceptedAnswer": {"@type": "Answer", "text": "Private landlords in England whose property is let on an assured or regulated tenancy. Joint landlords each register. Check the official guidance for your own situation."}}]}</script>
 </head>
@@ -28,6 +28,7 @@
       <a href="#certificates">Certificates</a>
       <a href="#get-certificates">Get quotes</a>
       <a href="how-we-are-paid/">How we're paid</a>
+      <a href="partners/">For certificate firms</a>
     </nav>
   </div>
 </header>
@@ -40,7 +41,7 @@
   <div class="wrap grid">
     <div>
       <h1>Is your rental ready for the landlord register?</h1>
-      <p class="lead">Every let property in England has to be on the new government register by 14 November 2027, with its safety certificates. Check your deadline, see what you need, and get quotes for anything missing.</p>
+      <p class="lead">England's new landlord register is rolling out region by region. Check when your property must be registered, see what you need, and get quotes for any missing certificates before your deadline.</p>
       <div class="cta">
         <a class="btn" href="#get-certificates">Get certificate quotes</a>
         <a href="#certificates">See what you need</a>
@@ -153,6 +154,7 @@
         <a class="more" href="certificates/epc/">More about EPCs</a>
       </div>
     </div>
+    <p class="portfolio"><strong>Letting several rental properties?</strong> <a href="#get-certificates" data-portfolio>Request a portfolio quote</a> and arrange your certificates together.</p>
     <div class="also">
       <div>
         <h3>What else you will be asked for</h3>
@@ -193,8 +195,9 @@
           <div class="field"><label for="f-name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name"></div>
           <div class="field"><label for="f-email">Email address</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
           <div class="field"><label for="f-phone">Phone number</label><small>Optional. Engineers often find it quicker to call.</small><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
-          <div class="field"><label for="f-postcode">Postcode of the rental property</label><small>For example B13 8AB</small><input type="text" id="f-postcode" name="property_postcode" autocomplete="off"></div>
+          <div class="field"><label for="f-postcode" id="f-postcode-l">Postcode of the rental property</label><small>For example B13 8AB</small><input type="text" id="f-postcode" name="property_postcode" autocomplete="off"></div>
           <div class="field"><label for="f-count">How many properties need certificates?</label><select id="f-count" name="number_of_properties"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+          <div class="field full" id="f-more-wrap" hidden><label for="f-more">Postcodes of your other properties</label><small>One per line or separated by commas. We ask one firm to quote for them together.</small><textarea id="f-more" name="other_property_postcodes" rows="3" autocomplete="off"></textarea></div>
           <fieldset class="field full">
             <legend>Which certificates do you need?</legend>
             <div class="tick"><input type="checkbox" id="c-gas" name="gas_safety" value="Yes"><label for="c-gas">Gas safety certificate</label></div>
@@ -258,6 +261,6 @@
     </nav>
   </div>
 </footer>
-<script src="assets/site.js?v=20261222d" defer></script>
+<script src="assets/site.js?v=20261222e" defer></script>
 </body>
 </html>

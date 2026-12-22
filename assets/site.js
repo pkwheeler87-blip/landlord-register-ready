@@ -171,6 +171,19 @@
     else if (h.indexOf('mailto:') === 0) count('email-click');
   });
   var form = $('enquiry'), errors = $('errors'), notice = $('notice');
+  // Portfolio landlords: ask for the other postcodes when more than one property is chosen.
+  var cnt = $('f-count'), more = $('f-more-wrap');
+  function portfolio() {
+    var many = cnt.value !== '1';
+    more.hidden = !many;
+    $('f-postcode-l').textContent = many ? 'Postcode of the first rental property' : 'Postcode of the rental property';
+  }
+  cnt.addEventListener('change', portfolio);
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[data-portfolio]') : null; if (!a) return;
+    cnt.value = '5 or more'; portfolio(); count('portfolio-click');
+  });
+  portfolio();
   form.addEventListener('submit', function (ev) {
     var problems = [];
     var name = $('f-name').value.trim(), email = $('f-email').value.trim(), pc = $('f-postcode').value.trim();
