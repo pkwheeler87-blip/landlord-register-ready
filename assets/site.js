@@ -75,21 +75,50 @@
   // Calendar file built in the browser: nothing is sent anywhere.
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function ymd(a, plus) { var d = new Date(Date.UTC(a[0], a[1] - 1, a[2] + (plus || 0))); return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()); }
-  function makeReminder(src) {
+  function esc(t) { return t.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,'); }
+  function parts(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? [+m[1], +m[2], +m[3]] : null; }
+  function vevent(o) {
+    var L = ['BEGIN:VEVENT', 'UID:' + o.uid + '@landlordregisterready.co.uk',
+      'DTSTAMP:' + ymd([now.getFullYear(), now.getMonth() + 1, now.getDate()]) + 'T000000Z',
+      'DTSTART;VALUE=DATE:' + ymd(o.d), 'DTEND;VALUE=DATE:' + ymd(o.d, 1)];
+    if (o.yearly) L.push('RRULE:FREQ=YEARLY');
+    L.push('SUMMARY:' + esc(o.title), 'DESCRIPTION:' + esc(o.text), 'URL:' + o.url);
+    o.alarms.forEach(function (n) { L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(o.title) + ' in ' + n + ' days', 'TRIGGER:-P' + n + 'D', 'END:VALARM'); });
+    L.push('END:VEVENT'); return L;
+  }
+  var SITE = 'https://landlordregisterready.co.uk/';
+  function makeReminder(src, opts) {
     var id = $('region').value, r = REGIONS[id]; if (!r) return;
     var sel = $('region'), name = sel.options[sel.selectedIndex].text;
-    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Landlord Register Ready//EN', 'BEGIN:VEVENT',
-      'UID:' + id + '-deadline@landlordregisterready.co.uk', 'DTSTAMP:' + ymd([now.getFullYear(), now.getMonth() + 1, now.getDate()]) + 'T000000Z',
-      'DTSTART;VALUE=DATE:' + ymd(r.e), 'DTEND;VALUE=DATE:' + ymd(r.e, 1),
-      'SUMMARY:Landlord register deadline: ' + name,
-      'DESCRIPTION:Last day to register rental properties in ' + name + ' on the government register. Register at https://www.gov.uk/register-your-rental-property . Guide: https://landlordregisterready.co.uk/',
-      'URL:https://landlordregisterready.co.uk/'];
-    [60, 30, 7].forEach(function (d) { lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Landlord register deadline in ' + d + ' days', 'TRIGGER:-P' + d + 'D', 'END:VALARM'); });
-    lines.push('END:VEVENT', 'END:VCALENDAR');
+    opts = opts || { deadline: true };
+    var ev = [], kinds = [];
+    if (opts.deadline) { kinds.push('deadline'); ev.push(vevent({ uid: id + '-deadline', d: r.e, title: 'Landlord register deadline: ' + name,
+      text: 'Last day to register rental properties in ' + name + ' on the government register. Register at https://www.gov.uk/register-your-rental-property . Guide: ' + SITE,
+      url: SITE, alarms: [60, 30, 7] })); }
+    if (opts.reg) { kinds.push('reg'); var a1 = [opts.reg[0] + 1, opts.reg[1], opts.reg[2]];
+      ev.push(vevent({ uid: 'reg-renewal-' + ymd(a1), d: a1, yearly: true, title: 'Landlord register: yearly renewal due',
+      text: 'Your registration on the government landlord register is due for its yearly renewal around now. Renew on GOV.UK: https://www.gov.uk/register-your-rental-property . Check your certificates are still in date: ' + SITE + '?src=renew-reg',
+      url: SITE + '?src=renew-reg', alarms: [30, 7] })); }
+    if (opts.gas) { kinds.push('gas'); var g = [opts.gas[0] + 1, opts.gas[1], opts.gas[2]];
+      ev.push(vevent({ uid: 'gas-' + ymd(g), d: g, yearly: true, title: 'Gas safety check due',
+      text: 'Your gas safety record runs out today. A Gas Safe registered engineer has to check the property every 12 months. Get a renewal quote through Landlord Register Ready: ' + SITE + '?src=renew-gas#get-certificates',
+      url: SITE + '?src=renew-gas#get-certificates', alarms: [30, 7] })); }
+    if (opts.elec) { kinds.push('elec'); ev.push(vevent({ uid: 'elec-' + ymd(opts.elec), d: opts.elec, title: 'Electrical safety report (EICR) expires',
+      text: 'Your electrical safety report runs out today. Get a renewal quote through Landlord Register Ready: ' + SITE + '?src=renew-elec#get-certificates',
+      url: SITE + '?src=renew-elec#get-certificates', alarms: [60, 30] })); }
+    if (opts.epc) { kinds.push('epc'); ev.push(vevent({ uid: 'epc-' + ymd(opts.epc), d: opts.epc, title: 'EPC expires',
+      text: 'Your energy performance certificate runs out today. Get a renewal quote through Landlord Register Ready: ' + SITE + '?src=renew-epc#get-certificates',
+      url: SITE + '?src=renew-epc#get-certificates', alarms: [60, 30] })); }
+    if (!ev.length) return false;
+    var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Landlord Register Ready//EN'];
+    ev.forEach(function (e) { lines = lines.concat(e); });
+    lines.push('END:VCALENDAR');
     var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'landlord-register-deadline-' + id + '.ics';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'landlord-reminders-' + id + '.ics';
     document.body.appendChild(a); a.click(); a.remove();
     count('calendar-download'); if (src) count(src);
+    kinds.forEach(function (k) { if (k !== 'deadline') count('remind-' + k); });
+    return true;
   }
   $('cal-btn').addEventListener('click', function () { makeReminder(); });
   document.querySelectorAll('details.how').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) count('how-to-check-open'); }); });
@@ -105,7 +134,23 @@
       count('ready-' + a);
     });
   });
-  if ($('cal-btn-2')) $('cal-btn-2').addEventListener('click', function () { makeReminder('reminder-button'); });
+  var panel = $('remind-panel');
+  if ($('cal-btn-2') && panel) {
+    $('cal-btn-2').addEventListener('click', function () { panel.hidden = !panel.hidden; this.setAttribute('aria-expanded', String(!panel.hidden)); if (!panel.hidden) count('reminder-panel-open'); });
+    $('remind-go').addEventListener('click', function () {
+      var o = { deadline: $('rm-deadline').checked }, msg = $('remind-msg'), missing = false;
+      [['reg', 'rm-reg'], ['gas', 'rm-gas'], ['elec', 'rm-elec'], ['epc', 'rm-epc']].forEach(function (p) {
+        if (!$(p[1]).checked) return;
+        var d = parts($(p[1] + '-d').value); if (d) o[p[0]] = d; else missing = true;
+      });
+      if (missing) { msg.textContent = 'Add a date for each reminder you have ticked.'; msg.hidden = false; return; }
+      var ok = makeReminder('reminder-button', o);
+      msg.textContent = ok ? 'Done. Open the downloaded file to add the reminders to your calendar.' : 'Tick at least one reminder.';
+      msg.hidden = false;
+    });
+  }
+  var rs = /[?&]src=renew-(reg|gas|elec|epc)(?:&|$|#)/.exec(window.location.search + '&');
+  if (rs) count('return-' + rs[1]);
 
   document.querySelectorAll('[data-pick]').forEach(function (a) {
     a.addEventListener('click', function () { var c = $(a.dataset.pick); if (c && !c.checked) c.click(); });
