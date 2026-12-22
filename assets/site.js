@@ -104,6 +104,7 @@
     try { fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/' + key, { mode: 'no-cors', keepalive: true }).catch(function () {}); } catch (e) {}
   }
   count('home-view');
+  if (/[?&]src=acct(?:&|$)/.test(window.location.search)) count('accountant-scan');
   if (window.location.hash === '#get-certificates') count('quote-arrival');
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('a') : null; if (!a) return;
