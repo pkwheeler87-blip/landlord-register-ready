@@ -39,7 +39,13 @@
   <h1>Thanks, your request has been sent</h1>
   <p>We have just launched and are signing up local firms now. We will match your request to one firm for each certificate you ticked, and they will contact you with a price. You are never obliged to book.</p>
   <p>If you do not hear anything within five working days, email <a href="mailto:hello@landlordregisterready.co.uk">hello@landlordregisterready.co.uk</a>.</p>
-  <p><a class="btn" href="../">Back to the guide</a></p>
+  <div id="tk-cal" hidden>
+    <h2>Add your deadline to your calendar</h2>
+    <p id="tk-line"></p>
+    <p><button type="button" class="btn" id="tk-btn">Add deadline and yearly reminder</button></p>
+    <p class="small">Downloads a calendar file made on your device. Reminders 60, 30 and 7 days before, then a yearly check.</p>
+  </div>
+  <p><a href="../">Back to the guide</a></p>
 </div></section></main>
 <footer class="site">
   <div class="wrap cols">
@@ -59,5 +65,23 @@
     </nav>
   </div>
 </footer>
+<script>(function(){
+var R={wm:['West Midlands',[2027,3,14]],ee:['East of England',[2027,4,14]],em:['East Midlands',[2027,5,14]],se:['South East',[2027,6,14]],yh:['Yorkshire and the Humber',[2027,7,14]],nw:['North West',[2027,8,14]],ne:['North East',[2027,9,14]],ln:['London',[2027,10,14]],sw:['South West',[2027,11,14]]};
+function c(k){try{fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/'+k,{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}}
+var id=(location.search.match(/[?&]r=([a-z]{2})(?:&|$)/)||[])[1],r=R[id];if(!r)return;
+var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
+document.getElementById('tk-line').textContent='Your region is '+r[0]+'. The last day to register is '+r[1][2]+' '+M[r[1][1]-1]+' '+r[1][0]+'.';
+document.getElementById('tk-cal').hidden=false;
+function p(n){return(n<10?'0':'')+n}
+function d(a,plus){var x=new Date(Date.UTC(a[0],a[1]-1,a[2]+(plus||0)));return x.getUTCFullYear()+p(x.getUTCMonth()+1)+p(x.getUTCDate())}
+function e(t){return t.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,')}
+function ev(uid,a,title,text,url,al,yearly){var L=['BEGIN:VEVENT','UID:'+uid+'@landlordregisterready.co.uk','DTSTAMP:'+d([2026,12,22])+'T000000Z','DTSTART;VALUE=DATE:'+d(a),'DTEND;VALUE=DATE:'+d(a,1)];if(yearly)L.push('RRULE:FREQ=YEARLY');L.push('SUMMARY:'+e(title),'DESCRIPTION:'+e(text),'URL:'+url);al.forEach(function(n){L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e(title)+' in '+n+' days','TRIGGER:-P'+n+'D','END:VALARM')});L.push('END:VEVENT');return L}
+document.getElementById('tk-btn').addEventListener('click',function(){
+var S='https://landlordregisterready.co.uk/';
+var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Landlord Register Ready//EN'].concat(
+ev(id+'-deadline',r[1],'Landlord register deadline: '+r[0],'Last day to register rental properties in '+r[0]+' on the government register. Register at https://www.gov.uk/register-your-rental-property . Guide: '+S,S,[60,30,7]),
+ev(id+'-annual-check',[r[1][0]+1,r[1][1],r[1][2]],'Landlord register: yearly check','About a year since your regional registration deadline. Your registration renews yearly, on the date you registered, and a gas safety check is needed every 12 months. Check your renewal on GOV.UK: https://www.gov.uk/register-your-rental-property . Check your certificates and get renewal quotes: '+S+'?src=renew-annual#get-certificates',S+'?src=renew-annual#get-certificates',[30,7],true),['END:VCALENDAR']);
+var b=new Blob([L.join('\r\n')],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='landlord-reminders-'+id+'.ics';document.body.appendChild(a);a.click();a.remove();c('calendar-download');c('thanks-calendar');});
+})();</script>
 </body>
 </html>

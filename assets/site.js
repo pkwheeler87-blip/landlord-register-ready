@@ -170,6 +170,7 @@
   if (/[?&]src=agent(?:&|$)/.test(window.location.search)) count('agent-scan');
   if (/[?&]src=landlord(?:&|$)/.test(window.location.search)) count('landlord-scan');
   if (/[?&]src=news(?:&|$)/.test(window.location.search)) count('newsletter-visit');
+  if (/[?&]src=agentnews(?:&|$)/.test(window.location.search)) count('agent-newsletter-visit');
   if (window.location.hash === '#get-certificates') count('quote-arrival');
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('a') : null; if (!a) return;
@@ -223,7 +224,7 @@
     }
     // Send in the background so a failure can be shown here instead of on a bare error page.
     ev.preventDefault();
-    var thanks = new URL('thanks/', window.location.href.split('#')[0]).href;
+    var thanks = new URL('thanks/', window.location.href.split('#')[0].split('?')[0]).href + '?r=' + encodeURIComponent($('region').value || '');
     var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
     var data = new FormData(form); data.delete('redirect');
     btn.disabled = true; btn.textContent = 'Sending...';
