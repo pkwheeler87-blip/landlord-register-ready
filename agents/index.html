@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-kit="agent">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,6 +40,19 @@
     <p class="meta">Last updated 22 December 2026</p>
 
     <p>Your landlords each have a deadline to join England's new landlord register, including those you only find tenants for. Below is a paragraph you can paste into a landlord newsletter or email. Use it as it is or change it to suit.</p>
+
+
+    <h2>Your own link and QR code</h2>
+    <p>Type your firm's name to make a link and QR code that are yours alone. Use them in emails, on your website or on anything you print, and we can tell you how many landlords opened them. What you type stays in your browser.</p>
+    <div class="field"><label for="kit-name">Firm name</label><input id="kit-name" type="text" maxlength="60" autocomplete="organization"></div>
+    <div id="kit-out" hidden>
+      <p><strong>Your link:</strong> <span id="kit-link" style="word-break:break-all"></span></p>
+      <p><button type="button" class="btn" id="kit-copy">Copy your link</button> <span id="kit-msg" role="status"></span></p>
+      <div id="kit-qr" style="margin:14px 0"></div>
+      <p><a class="btn" id="kit-png" href="#" download>Download the QR code</a></p>
+      <p><strong>A checklist with your name on it:</strong> <a id="kit-check" href="../checklist/">open the landlord checklist</a>. Print it, or send landlords the link.</p>
+      <p class="small">The paragraph below now carries your link too. We keep a running total of how often your link is opened, and nothing about who opened it. <a id="kit-tell" href="mailto:hello@landlordregisterready.co.uk">Email us</a> and we will send you your numbers.</p>
+    </div>
 
     <h2>Paragraph for your landlord newsletter</h2>
     <p class="small"><strong>Suggested heading:</strong> Landlords: check your register deadline</p>
@@ -84,5 +97,7 @@
   </div>
 </footer>
 <script>(function(){function c(k){try{fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/'+k,{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}}c('agents-view');var b=document.getElementById('news-copy'),m=document.getElementById('news-msg');b.addEventListener('click',function(){var t=document.getElementById('news-text').innerText;function sel(){try{var r=document.createRange();r.selectNodeContents(document.getElementById('news-text'));var s=window.getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}}function ok(){sel();m.textContent='Copied. If it does not paste, the text is selected: press Ctrl+C or Cmd+C.';c('agent-newsletter-copy')}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){m.textContent='Select the text and copy it.'})}else{var r=document.createRange();r.selectNodeContents(document.getElementById('news-text'));var s=window.getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Selected. Press copy.'}});})();</script>
+<script src="../assets/qr.js?v=20261222a"></script>
+<script src="../assets/kit.js?v=20261222a"></script>
 </body>
 </html>

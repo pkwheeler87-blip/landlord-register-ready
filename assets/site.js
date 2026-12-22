@@ -170,6 +170,12 @@
   count('home-view');
   if (/[?&]src=acct(?:&|$)/.test(window.location.search)) count('accountant-scan');
   if (/[?&]src=agent(?:&|$)/.test(window.location.search)) count('agent-scan');
+  // A partner firm's own link: /?src=acct-firm-name or /?src=agent-firm-name
+  var pr = /[?&]src=(acct|agent)-([a-z0-9-]{2,40})(?:&|$)/.exec(window.location.search);
+  if (pr) { count(pr[1] === 'acct' ? 'accountant-scan' : 'agent-scan'); count('ref-' + pr[1] + '-' + pr[2]); }
+  // Remember which card, newsletter or firm link this visit came from, for this tab only, so an enquiry can record it.
+  var ch = /[?&]src=((?:acct|agent)(?:-[a-z0-9-]{2,40})?|landlord|news|agentnews)(?:&|$)/.exec(window.location.search);
+  if (ch) { try { sessionStorage.setItem('lrr-src', ch[1]); } catch (e) {} }
   if (/[?&]src=landlord(?:&|$)/.test(window.location.search)) count('landlord-scan');
   if (/[?&]src=news(?:&|$)/.test(window.location.search)) count('newsletter-visit');
   if (/[?&]src=agentnews(?:&|$)/.test(window.location.search)) count('agent-newsletter-visit');
@@ -228,7 +234,7 @@
     ev.preventDefault();
     var thanks = new URL('thanks/', window.location.href.split('#')[0].split('?')[0]).href + '?r=' + encodeURIComponent($('region').value || '');
     var btn = form.querySelector('button[type=submit]'), label = btn.textContent;
-    $('f-region').value = $('region').value || ''; var data = new FormData(form); data.delete('redirect');
+    $('f-region').value = $('region').value || ''; try { if ($('f-src')) $('f-src').value = sessionStorage.getItem('lrr-src') || 'direct'; } catch (e) {} var data = new FormData(form); data.delete('redirect');
     btn.disabled = true; btn.textContent = 'Sending...';
     function failed() {
       btn.disabled = false; btn.textContent = label;

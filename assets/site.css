@@ -162,3 +162,6 @@ footer.site strong{color:var(--ink)}
 .row[aria-pressed="true"]{background:var(--soft)}
 .row[aria-pressed="true"] .by[hidden]{color:var(--ink);font-weight:600}
 }
+.ticks{list-style:none;padding-left:0}
+.ticks li{margin:8px 0}
+@media print{header,footer,.indep,.back,#ck-print,.btn{display:none!important}body{background:#fff}a{color:#000;text-decoration:none}}
