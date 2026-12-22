@@ -4,7 +4,7 @@ Static website for landlordregisterready.co.uk. Plain HTML, CSS and JavaScript, 
 
 ## Before launch
 
-1. **Form.** Connected to Web3Forms; submissions go to hello@landlordregisterready.co.uk. The access key is in `index.html`.
+1. **Form.** Held back until it passes a test over HTTPS. To connect it, replace `WEB3FORMS_ACCESS_KEY` in `index.html` with the Web3Forms key 871dbe6c-2331-4dba-92f9-704e2de6af6d.
 2. **Domain.** Buy landlordregisterready.co.uk, add it under Settings > Pages > Custom domain, and point its DNS at GitHub Pages. Forward certmylet.co.uk and rentalregistercheck.co.uk to it.
 3. **Email.** Set up hello@landlordregisterready.co.uk so it reaches a real inbox.
 4. **Policies.** Fill in every highlighted gap in `privacy/`, `cookies/` and `terms/`: postal address, ICO registration number, transfer safeguards. Have the policies checked.
