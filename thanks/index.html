@@ -37,7 +37,8 @@
 
 <main><section class="plain"><div class="wrap">
   <h1>Thanks, your request has been sent</h1>
-  <p>We have just launched and are signing up local firms now. We will match your request to one firm for each certificate you ticked, and they will contact you with a price. You are never obliged to book.</p>
+  <p>We have just launched and are signing up local firms now. Where we have a firm for your area, we will pass your request to one firm for each certificate you ticked, and they will contact you with a price. You are never obliged to book.</p>
+  <p id="tk-aff">If you would rather not wait, you can book online with <a id="tk-aff-a" href="https://www.awin1.com/cread.php?awinmid=25022&awinaffid=3197087" target="_blank" rel="sponsored nofollow noopener">Energy Performance Certificates UK</a>, a national online booking service for EPCs, gas safety checks and electrical reports. We earn a commission if you book through that link. <a href="../how-we-are-paid/">How we're paid</a>.</p>
   <p>If you do not hear anything within five working days, email <a href="mailto:hello@landlordregisterready.co.uk">hello@landlordregisterready.co.uk</a>.</p>
   <div id="tk-cal" hidden>
     <h2>Add your deadline to your calendar</h2>
@@ -70,6 +71,7 @@
 <script>(function(){
 var R={wm:['West Midlands',[2027,3,14]],ee:['East of England',[2027,4,14]],em:['East Midlands',[2027,5,14]],se:['South East',[2027,6,14]],yh:['Yorkshire and the Humber',[2027,7,14]],nw:['North West',[2027,8,14]],ne:['North East',[2027,9,14]],ln:['London',[2027,10,14]],sw:['South West',[2027,11,14]]};
 function c(k){try{fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/'+k,{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}}
+var af=document.getElementById('tk-aff-a');if(af)af.addEventListener('click',function(){c('affiliate-click')});
 var id=(location.search.match(/[?&]r=([a-z]{2})(?:&|$)/)||[])[1],r=R[id];if(!r)return;
 var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
 document.getElementById('tk-line').textContent='Your region is '+r[0]+'. The last day to register is '+r[1][2]+' '+M[r[1][1]-1]+' '+r[1][0]+'.';
