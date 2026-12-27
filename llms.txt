@@ -59,6 +59,7 @@ Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
 - [Do I have to update the register when something changes?](https://landlordregisterready.co.uk/questions/updating-the-register/): Yes. Changes and expiries have to be updated within 28 days. That covers your personal details, whether the property is occupied, and its safety certificates. Updates are free.
 - [What happens to the registration if I sell my rental property?](https://landlordregisterready.co.uk/questions/selling-a-rental-property/): If the tenancy carries on, the property registration transfers to the buyer and keeps its renewal date. If the tenancy ends, you should deactivate the registration.
 - [Is the PRS Database the same as the landlord register?](https://landlordregisterready.co.uk/questions/prs-database/): Yes. The PRS Database, the Private Rented Sector Database and the landlord register are all names for one thing. On GOV.UK the service is called Register your rental property.
+- [What happens to my landlord registration between tenancies?](https://landlordregisterready.co.uk/questions/void-periods/): GOV.UK does not offer a way to pause a registration during a void. The registration and its yearly fee carry on, and you have 28 days to update the register when the occupancy changes.
 
 ## By council (West Midlands)
 
