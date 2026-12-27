@@ -192,7 +192,7 @@
 <section class="band alt" id="get-certificates">
   <div class="wrap">
     <h2>Get quotes for missing certificates</h2>
-    <p class="intro">Tell us what the property needs. We pass your request to one local firm for each certificate, and they contact you with a price. It is free for landlords and you are never obliged to book. We have just launched and are signing up firms now, so your first reply may take a few days.</p>
+    <p class="intro">Tell us what the property needs. We pass your request to one local firm for each certificate, and they contact you with a price. It is free for landlords and you are never obliged to book. We pass your request on within one working day. We have just launched, so if we do not yet have a firm for your area we will email you to say so.</p>
     <div class="card">
       <div class="errors" id="errors" role="alert" tabindex="-1"></div>
       <div class="notice" id="notice" role="status" tabindex="-1"><strong>The quote form opens soon.</strong> Nothing has been sent or stored. For now, please email <a href="mailto:hello@landlordregisterready.co.uk">hello@landlordregisterready.co.uk</a> instead.</div>
@@ -203,22 +203,26 @@
         <input type="hidden" name="region" id="f-region" value=""><input type="hidden" name="came_from" id="f-src">
         <input type="hidden" name="redirect" id="f-redirect" value="https://landlordregisterready.co.uk/thanks/">
         <div class="hp" aria-hidden="true"><label for="f-bot">Leave this empty</label><input type="checkbox" name="botcheck" id="f-bot" tabindex="-1" autocomplete="off"></div>
-        <div class="form-grid">
-          <div class="field"><label for="f-name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name"></div>
-          <div class="field"><label for="f-email">Email address</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
-          <div class="field"><label for="f-phone">Phone number</label><small>The firm uses this to arrange the visit.</small><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+        <div class="form-grid" id="step1">
           <div class="field"><label for="f-postcode" id="f-postcode-l">Postcode of the rental property</label><small>For example B13 8AB</small><input type="text" id="f-postcode" name="property_postcode" autocomplete="off"></div>
-          <div class="field"><label for="f-count">How many properties need certificates?</label><select id="f-count" name="number_of_properties"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
-          <div class="field full" id="f-more-wrap" hidden><label for="f-more">Postcodes of your other properties</label><small>One per line or separated by commas. We ask one firm to quote for them together.</small><textarea id="f-more" name="other_property_postcodes" rows="3" autocomplete="off"></textarea></div>
-          <div class="field"><label for="f-type">Type of property</label><select id="f-type" name="property_type"><option value="">Choose one</option><option>House</option><option>Flat or maisonette</option><option>Bungalow</option><option>House in multiple occupation (HMO)</option><option>Other</option></select></div>
           <div class="field"><label for="f-beds">Number of bedrooms</label><select id="f-beds" name="bedrooms"><option value="">Choose one</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
-          <div class="field"><label for="f-let">Is it tenanted at the moment?</label><small>Helps the firm arrange access.</small><select id="f-let" name="currently_tenanted"><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
           <fieldset class="field full">
             <legend>Which certificates do you need?</legend>
             <div class="tick"><input type="checkbox" id="c-gas" name="gas_safety" value="Yes"><label for="c-gas">Gas safety certificate</label></div>
             <div class="tick"><input type="checkbox" id="c-elec" name="electrical_safety" value="Yes"><label for="c-elec">Electrical safety report (EICR)</label></div>
             <div class="tick"><input type="checkbox" id="c-epc" name="epc" value="Yes"><label for="c-epc">Energy Performance Certificate (EPC)</label></div>
           </fieldset>
+          <div class="full" id="next-wrap" hidden><button class="btn" type="button" id="f-next">Next: where to send your quote</button></div>
+        </div>
+        <div class="form-grid" id="step2" style="margin-top:16px">
+          <div class="full"><h3 id="step2-h" tabindex="-1" style="margin:8px 0 0">Where should the firm send your quote?</h3></div>
+          <div class="field"><label for="f-name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name"></div>
+          <div class="field"><label for="f-email">Email address</label><input type="email" id="f-email" name="email" autocomplete="email"></div>
+          <div class="field"><label for="f-phone">Phone number</label><small>The firm uses this to arrange the visit.</small><input type="tel" id="f-phone" name="phone" autocomplete="tel"></div>
+          <div class="field"><label for="f-type">Type of property</label><select id="f-type" name="property_type"><option value="">Choose one</option><option>House</option><option>Flat or maisonette</option><option>Bungalow</option><option>House in multiple occupation (HMO)</option><option>Other</option></select></div>
+          <div class="field"><label for="f-let">Is it tenanted at the moment?</label><small>Helps the firm arrange access.</small><select id="f-let" name="currently_tenanted"><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
+          <div class="field"><label for="f-count">How many properties need certificates?</label><select id="f-count" name="number_of_properties"><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option></select></div>
+          <div class="field full" id="f-more-wrap" hidden><label for="f-more">Postcodes of your other properties</label><small>One per line or separated by commas. We ask one firm to quote for them together.</small><textarea id="f-more" name="other_property_postcodes" rows="3" autocomplete="off"></textarea></div>
           <div class="field full">
             <div class="tick"><input type="checkbox" id="f-consent" name="agreed_to_share_with_one_firm" value="Yes"><label for="f-consent">I agree that Landlord Register Ready can pass these details to one firm for each certificate I have ticked, so they can contact me with a quote. See the <a href="privacy/">privacy notice</a>.</label></div>
           </div>
@@ -282,7 +286,7 @@
     </nav>
   </div>
 </footer>
-<script src="assets/site.js?v=20261222r" defer></script>
+<script src="assets/site.js?v=20261227s" defer></script>
 <script src="assets/fee.js?v=20261227b" defer></script>
 </body>
 </html>

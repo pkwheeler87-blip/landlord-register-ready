@@ -221,7 +221,28 @@
     cnt.value = '5 or more'; portfolio(); count('portfolio-click');
   });
   portfolio();
+  // Two steps: the property first, contact details second. Without JavaScript the whole form shows.
+  var step2 = $('step2'), nextWrap = $('next-wrap'), nextBtn = $('f-next');
+  if (step2 && nextWrap && nextBtn) {
+    step2.style.display = 'none'; nextWrap.hidden = false;
+    nextBtn.addEventListener('click', function () {
+      var p = [];
+      if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test($('f-postcode').value.trim())) p.push('Enter the full postcode of the rental property, like B13 8AB.');
+      if (!$('f-beds').value) p.push('Choose the number of bedrooms.');
+      if (!['c-gas', 'c-elec', 'c-epc'].some(function (id) { return $(id).checked; })) p.push('Tick at least one certificate.');
+      if (p.length) {
+        errors.innerHTML = '<strong>Please fix ' + (p.length === 1 ? 'this' : 'these') + ' first:</strong><ul></ul>';
+        var ul = errors.querySelector('ul');
+        p.forEach(function (x) { var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+        errors.style.display = 'block'; errors.focus(); return;
+      }
+      errors.style.display = 'none';
+      step2.style.display = ''; nextWrap.hidden = true; count('form-step1');
+      var h = $('step2-h'); if (h) h.focus();
+    });
+  }
   form.addEventListener('submit', function (ev) {
+    if (step2 && step2.style.display === 'none') { ev.preventDefault(); if (nextBtn) nextBtn.click(); return; }
     var problems = [];
     var name = $('f-name').value.trim(), email = $('f-email').value.trim(), pc = $('f-postcode').value.trim();
     var picked = ['c-gas', 'c-elec', 'c-epc'].filter(function (id) { return $(id).checked; });
