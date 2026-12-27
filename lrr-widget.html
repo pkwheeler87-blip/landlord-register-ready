@@ -29,7 +29,7 @@ function links(code){
 const src='widget_'+(code.toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,32)||'general');
 $('brand').href=root+'?src='+src;
 $('go').href=$('brand').href+'#get-certificates';
-$('snippet').value='<iframe title="Landlord registration deadline and first fee" src="'+root+'lrr-widget.html?partner='+src.slice(7)+'" width="100%" height="680" loading="lazy" referrerpolicy="no-referrer" style="border:0;max-width:540px"></iframe>';
+$('snippet').value='<iframe title="Landlord registration deadline and first fee" src="'+root+'lrr-widget.html?partner='+src.slice(7)+'" width="100%" height="680" loading="lazy" referrerpolicy="no-referrer" style="border:0;max-width:540px"></iframe>\n<p style="font-size:13px">Deadline and fee calculator by <a href="https://landlordregisterready.co.uk/registration-index.html">Landlord Register Ready</a>, an independent guide. Not part of the government.</p>';
 $('copy').textContent='Copy embed code'
 }
 const edit=q.has('setup')||location.protocol==='file:'&&!q.has('partner');
