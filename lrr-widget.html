@@ -1,0 +1,44 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landlord Register Ready | England’s PRS database</title><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;color:#123737}main,aside{max-width:540px;margin:auto;border:1px solid #c3d9d4;padding:20px;border-radius:16px;background:white}
+b{font-size:12px;letter-spacing:1.4px;color:#006458}h1{font-size:24px;line-height:1.13;margin:8px 0 16px}select,textarea,button,input{display:block;padding:10px;width:100%;border:1px solid #93aaa5;border-radius:7px;background:white;font:inherit;color:inherit;margin:5px 0 12px}
+section{background:#e4f5ed;padding:14px;border-radius:10px;margin:12px 0}strong{display:block;font-size:22px}small,label,footer{display:block;font-size:14px}a{color:#005b51}#go,button{background:#004c46;color:white;text-align:center;padding:12px;display:block;border-radius:8px;text-decoration:none;font-weight:bold;margin:14px 0;cursor:pointer}footer{font-size:13px}textarea{font:13px monospace;height:120px}[hidden]{display:none}
+</style>
+<aside hidden id="setup"><b>PARTNER SETUP</b><h1>Share the calculator</h1>Host this file at https://landlordregisterready.co.uk/lrr-widget.html and allow partner sites to frame it. Open that address with <code>?setup</code> to generate codes. Use a unique partner code without personal details. Paste the result in a custom HTML block. Check the source reaches your enquiry records before launch.
+<label>Partner code<input id="partner" value="demo" maxlength="32"></label><textarea id="snippet" readonly aria-label="Embed code"></textarea><button id="copy">Copy embed code</button>Live preview</aside>
+<main><b>LANDLORD REGISTER READY</b><h1>When must I register my rental property?</h1>
+<label>Rental property region in England<select id="region"></select></label>
+<section aria-live="polite"><small id="status"></small><strong id="deadline"></strong><hr style="border:0;border-top:1px solid #b4d6cb"><small id="day"></small><strong id="fee"></strong><small>Estimated fee for your first property. £65 a year thereafter at current rates.</small></section>
+<small>For existing private lets covered by the rollout. Early registration is allowed. Additional properties share your renewal date.</small>
+<a id="go" target="_blank" rel="noopener">Get quotes for missing certificates →</a>
+<footer>Independent service by <a id="brand" target="_blank" rel="noopener">Landlord Register Ready</a>. Not part of the government. Firms may pay a referral fee. <a href="https://www.gov.uk/register-your-rental-property" target="_blank" rel="noopener">Check eligibility and register on GOV.UK</a></footer></main>
+<script>
+const $=id=>document.getElementById(id), q=new URLSearchParams(location.search),root='https://landlordregisterready.co.uk/',regions=['West Midlands','East of England','East Midlands','South East','Yorkshire and the Humber','North West','North East','London','South West'];
+regions.forEach((r,i)=>$('region').add(new Option(r,i)));
+const date=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+function update(){
+const now=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()),[d,m,y]=now.split('/').map(Number),today=Date.UTC(y,m-1,d),i=+$('region').value,end=Date.UTC(2027,2+i,14),open=Date.UTC(2026,11+i,15),renew=Date.UTC(y+1,m-1,d),start=Math.max(today,Date.UTC(2027,10,15));
+$('status').textContent=today>end?'Rollout deadline passed':today<open?'Window opens '+date(open)+' · Register by':'Register by';
+$('deadline').textContent=date(end);
+$('day').textContent='If you register today, '+date(today);
+$('fee').textContent='£'+(Math.floor(6500*(renew-start)/(renew-today))/100).toFixed(2);
+}
+$('region').onchange=update;update();setInterval(update,60000);
+function links(code){
+const src='widget_'+(code.toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,32)||'general');
+$('brand').href=root+'?src='+src;
+$('go').href=$('brand').href+'#get-certificates';
+$('snippet').value='<iframe title="Landlord registration deadline and first fee" src="'+root+'lrr-widget.html?partner='+src.slice(7)+'" width="100%" height="680" loading="lazy" referrerpolicy="no-referrer" style="border:0;max-width:540px"></iframe>';
+$('copy').textContent='Copy embed code'
+}
+const edit=q.has('setup')||location.protocol==='file:'&&!q.has('partner');
+$('setup').hidden=!edit;links(edit?$('partner').value:q.get('partner')||'general');
+$('partner').oninput=e=>links(e.target.value);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('snippet').value);$('copy').textContent='Copied'}catch{$('snippet').select();$('copy').textContent='Selected — copy manually'}};
+if(q.get('info')==='1'){
+$('go').textContent='Check all regional deadlines';
+$('go').href=root+'registration-index.html?info=1&src=widget_'+(q.get('partner')||'general').replace(/[^a-z0-9_-]/g,'').slice(0,24);
+$('brand').href=$('go').href
+}
+</script></html>

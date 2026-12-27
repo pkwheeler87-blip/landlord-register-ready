@@ -80,3 +80,4 @@ Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
 - [How we're paid](https://landlordregisterready.co.uk/how-we-are-paid/)
 - [Other useful tools for landlords](https://landlordregisterready.co.uk/tools/): free official checks, plus one marked paid link to landlord accounting software
 - Official service: https://www.gov.uk/register-your-rental-property
+- [Landlord Registration Index](https://landlordregisterready.co.uk/registration-index.html): All nine regional windows and deadlines, an estimate of the first fee for any registration date, and a downloadable table (https://landlordregisterready.co.uk/registration-dates.csv). A smaller first payment for registering early is a matter of timing, not a discount, because the renewal date comes round sooner.
