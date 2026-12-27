@@ -83,12 +83,30 @@
     <ul>
       <li><strong>One firm per certificate.</strong> Each enquiry goes to a single firm for each certificate requested.</li>
       <li><strong>No commitment.</strong> No subscription, joining fee or minimum spend. Either side can stop at any time.</li>
-      <li><strong>Your first three valid enquiries are free.</strong> Three per business in total, across all certificate types. A request for more than one certificate at the same property counts as one enquiry. We will email you after your third, and send nothing chargeable until you have confirmed the rates above in writing.</li>
+      <li><strong>Your first three valid enquiries are free.</strong> Three per business in total, across all certificate types. A request for more than one certificate at the same property counts as one enquiry. We will email you after your third, and send nothing chargeable until you have confirmed the rates above in writing. Ticking the agreement box on the application form below counts as that confirmation.</li>
       <li><strong>After that you pay per valid enquiry</strong>, whether or not the landlord books.</li>
       <li><strong>A valid enquiry</strong> is from a landlord who gave a name, a working phone number or email address, a property postcode in an area you cover, and the certificate they need.</li>
       <li><strong>Credits.</strong> Tell us within 14 days if an enquiry is a duplicate, cannot be reached, is outside your area or is not from a landlord, and we will not charge for it.</li>
-      <li><strong>Billing.</strong> We send an itemised statement monthly in arrears. If you have set up a Direct Debit we collect it after telling you the amount in advance; otherwise it is payable within 14 days.</li>
+      <li><strong>Billing.</strong> Monthly in arrears, by Direct Debit or within 14 days of the statement. See <a href="#payment">how and when you pay</a>.</li>
       <li><strong>Landlords' details</strong> are passed to you only to quote for and carry out the work they asked about. You must not use them for other marketing or pass them on.</li>
+    </ul>
+
+    <h2 id="payment">How and when you pay</h2>
+    <ul>
+      <li><strong>Nothing up front.</strong> There is no joining fee, and your first three valid enquiries are free.</li>
+      <li><strong>Then a fixed fee per valid enquiry</strong>, at the rates above, with no VAT added.</li>
+      <li><strong>One statement a month.</strong> We email an itemised statement for the month before. It lists each enquiry with its date, certificate, postcode area and fee, and takes off any credits.</li>
+      <li><strong>No enquiries, no charge.</strong> In a month with nothing chargeable you get no statement and pay nothing.</li>
+    </ul>
+    <h3>Two ways to pay</h3>
+    <ul>
+      <li><strong>Direct Debit.</strong> We tell you the amount before anything is collected. You can cancel at any time through your bank, and payments are covered by the Direct Debit Guarantee. <a href="#direct-debit">Set it up below</a>.</li>
+      <li><strong>Pay the statement.</strong> Pay by bank transfer within 14 days of the statement date, using the details shown on it.</li>
+    </ul>
+    <h3>If something is wrong</h3>
+    <ul>
+      <li>Tell us within 14 days if an enquiry is a duplicate, cannot be reached, is outside your area or is not from a landlord. We take it off, or credit it on your next statement if you have already paid.</li>
+      <li>If you stop taking enquiries, you pay only for valid enquiries already sent to you. Nothing else is owed.</li>
     </ul>
 
     <h2>Who can join</h2>
@@ -99,11 +117,42 @@
       <li>All firms: public liability insurance, and a business we can verify.</li>
     </ul>
 
-    <h2>Apply</h2>
-    <p>Email us your business name, company number, the certificates you offer, your registration numbers, the postcode areas you cover and a contact name and phone number.</p>
-    <p><a class="btn" id="partner-apply" href="mailto:hello@landlordregisterready.co.uk?subject=Certificate%20firm%20application&body=Business%20name%3A%0ACompany%20number%3A%0ACertificates%20you%20offer%20(gas%20%2F%20electrical%20%2F%20EPC)%3A%0AGas%20Safe%20or%20other%20registration%20numbers%3A%0APostcode%20areas%20you%20cover%3A%0AContact%20name%20and%20phone%3A%0A">Apply by email</a></p>
-    <h2>Set up Direct Debit</h2>
-    <p>Once we have confirmed your application, you can set up a Direct Debit so monthly fees are collected automatically.</p>
+    <h2 id="apply">Apply</h2>
+    <p>This takes about two minutes. We check your registration, then confirm by email before sending you anything.</p>
+    <form id="partner-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="871dbe6c-2331-4dba-92f9-704e2de6af6d">
+      <input type="hidden" name="subject" value="Certificate firm application (Landlord Register Ready)">
+      <input type="hidden" name="from_name" value="LRR firm application">
+      <input type="hidden" name="terms_version" value="Firms page as at 27 December 2026">
+      <input type="hidden" name="redirect" value="https://landlordregisterready.co.uk/partners/thanks/">
+      <div class="hp" aria-hidden="true"><label for="p-bot">Leave this empty</label><input type="checkbox" name="botcheck" id="p-bot" tabindex="-1" autocomplete="off"></div>
+      <div class="form-grid">
+        <div class="field"><label for="p-biz">Business name</label><input type="text" id="p-biz" name="business_name" autocomplete="organization" required></div>
+        <div class="field"><label for="p-name">Your name</label><input type="text" id="p-name" name="contact_name" autocomplete="name" required></div>
+        <div class="field"><label for="p-email">Email address</label><small>Enquiries and statements go here.</small><input type="email" id="p-email" name="email" autocomplete="email" required></div>
+        <div class="field"><label for="p-phone">Phone number</label><input type="tel" id="p-phone" name="phone" autocomplete="tel" required></div>
+        <fieldset class="field full">
+          <legend>Which certificates do you want enquiries for?</legend>
+          <div class="tick"><input type="checkbox" id="p-gas" name="gas_safety" value="Yes"><label for="p-gas">Gas safety</label></div>
+          <div class="tick"><input type="checkbox" id="p-elec" name="electrical_safety_eicr" value="Yes"><label for="p-elec">Electrical safety (EICR)</label></div>
+          <div class="tick"><input type="checkbox" id="p-epc" name="epc" value="Yes"><label for="p-epc">EPC</label></div>
+        </fieldset>
+        <div class="field full"><label for="p-reg">Registration numbers</label><small>Gas Safe number, your electrical scheme and number (for example NICEIC or NAPIT), or your EPC accreditation scheme and number.</small><textarea id="p-reg" name="registration_numbers" rows="3" required></textarea></div>
+        <div class="field full"><label for="p-areas">Areas you cover</label><small>Towns or postcode districts, for example Walsall, Wolverhampton, WS1 to WS10.</small><textarea id="p-areas" name="areas_covered" rows="3" required></textarea></div>
+        <div class="field"><label for="p-co">Company number</label><small>Leave blank if you are a sole trader.</small><input type="text" id="p-co" name="company_number" autocomplete="off"></div>
+        <div class="field"><label for="p-pay">How would you like to pay?</label><small>Only applies after your three free enquiries.</small><select id="p-pay" name="payment_method" required><option value="">Choose one</option><option>Direct Debit</option><option>Monthly statement, paid within 14 days</option></select></div>
+        <div class="field full">
+          <div class="tick"><input type="checkbox" id="p-ins" name="has_public_liability_insurance" value="Yes" required><label for="p-ins">The business has public liability insurance.</label></div>
+        </div>
+        <div class="field full">
+          <div class="tick"><input type="checkbox" id="p-agree" name="agreed_to_rates_and_terms" value="Yes" required><label for="p-agree">I have read the rates and terms on this page and agree to them for the business. I understand the first three valid enquiries are free and later ones are charged at the rates shown.</label></div>
+        </div>
+        <div class="full"><button class="btn" type="submit">Send application</button></div>
+      </div>
+    </form>
+    <p class="small">We use these details to check your registration, send you enquiries and bill you. See the <a href="../privacy/">privacy notice</a>. Prefer email? <a id="partner-apply" href="mailto:hello@landlordregisterready.co.uk?subject=Certificate%20firm%20application&body=Business%20name%3A%0ACompany%20number%3A%0ACertificates%20you%20offer%20(gas%20%2F%20electrical%20%2F%20EPC)%3A%0AGas%20Safe%20or%20other%20registration%20numbers%3A%0APostcode%20areas%20you%20cover%3A%0AContact%20name%20and%20phone%3A%0A">Apply by email</a>.</p>
+    <h2 id="direct-debit">Set up Direct Debit</h2>
+    <p>Once we have confirmed your application, you can set up a Direct Debit so monthly fees are collected automatically. It is optional: you can pay each statement by bank transfer instead.</p>
     <ul>
       <li>No payment is taken when you set it up.</li>
       <li>Your first three valid enquiries are free (three per business, not per certificate), and there is no subscription.</li>
@@ -135,6 +184,6 @@
     </nav>
   </div>
 </footer>
-<script>(function(){function c(k){try{fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/'+k,{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}}c('partner-view');var a=document.getElementById('partner-apply');if(a)a.addEventListener('click',function(){c('partner-apply')});var d=document.getElementById('partner-dd');if(d)d.addEventListener('click',function(){c('partner-dd')});})();</script>
+<script>(function(){function c(k){try{fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/'+k,{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}}c('partner-view');var a=document.getElementById('partner-apply');if(a)a.addEventListener('click',function(){c('partner-apply')});var f=document.getElementById('partner-form');if(f)f.addEventListener('submit',function(){c('partner-form-sent')});var d=document.getElementById('partner-dd');if(d)d.addEventListener('click',function(){c('partner-dd')});})();</script>
 </body>
 </html>
