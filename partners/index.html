@@ -147,6 +147,7 @@
         <div class="field full">
           <div class="tick"><input type="checkbox" id="p-agree" name="agreed_to_rates_and_terms" value="Yes" required><label for="p-agree">I have read the rates and terms on this page and agree to them for the business. I understand the first three valid enquiries are free and later ones are charged at the rates shown.</label></div>
         </div>
+        <p class="full" id="partner-msg" role="alert" tabindex="-1" hidden style="margin:0;padding:12px 14px;border:1px solid #b45309;border-radius:8px;background:#fff7ed"></p>
         <div class="full"><button class="btn" type="submit">Send application</button></div>
       </div>
     </form>
@@ -184,6 +185,6 @@
     </nav>
   </div>
 </footer>
-<script>(function(){function c(k){try{fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/'+k,{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}}c('partner-view');var a=document.getElementById('partner-apply');if(a)a.addEventListener('click',function(){c('partner-apply')});var f=document.getElementById('partner-form');if(f)f.addEventListener('submit',function(){c('partner-form-sent')});var d=document.getElementById('partner-dd');if(d)d.addEventListener('click',function(){c('partner-dd')});})();</script>
+<script>(function(){function c(k){try{fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/'+k,{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}}c('partner-view');var a=document.getElementById('partner-apply');if(a)a.addEventListener('click',function(){c('partner-apply')});var f=document.getElementById('partner-form');if(f)f.addEventListener('submit',function(ev){ev.preventDefault();var b=f.querySelector('button[type=submit]'),l=b.textContent,n=document.getElementById('partner-msg'),data=new FormData(f);data.delete('redirect');if(!f.querySelector('#p-gas').checked&&!f.querySelector('#p-elec').checked&&!f.querySelector('#p-epc').checked){n.textContent='Please tick at least one certificate.';n.hidden=false;n.focus();return;}b.disabled=true;b.textContent='Sending...';function bad(){b.disabled=false;b.textContent=l;n.innerHTML='<strong>Sorry, that did not send.</strong> Please email the same details to <a href="mailto:hello@landlordregisterready.co.uk">hello@landlordregisterready.co.uk</a>.';n.hidden=false;n.focus();c('partner-form-failed');}fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:data}).then(function(r){return r.json().catch(function(){return {}})}).then(function(j){if(j&&j.success){c('partner-form-sent');window.location.href='thanks/';}else{bad();}}).catch(bad);});var d=document.getElementById('partner-dd');if(d)d.addEventListener('click',function(){c('partner-dd')});})();</script>
 </body>
 </html>
