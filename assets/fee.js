@@ -16,8 +16,9 @@
   var nodes = document.querySelectorAll('[data-fee-today]');
   for (var i = 0; i < nodes.length; i++) {
     if (fee >= FEE) { nodes[i].hidden = true; continue; }
-    nodes[i].querySelector('[data-fee]').textContent = '£' + fee.toFixed(2);
-    nodes[i].querySelector('[data-fee-date]').textContent = when;
+    var f = nodes[i].querySelector('[data-fee]'), d = nodes[i].querySelector('[data-fee-date]');
+    if (f) f.textContent = '£' + fee.toFixed(2);
+    if (d) d.textContent = when;
     nodes[i].hidden = false;
   }
 })();
