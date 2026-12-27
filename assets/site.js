@@ -237,6 +237,19 @@
         errors.style.display = 'block'; errors.focus(); return;
       }
       errors.style.display = 'none';
+      // Certificates we have no firm for yet. Say so here instead of taking a request we cannot pass on.
+      var NO_FIRM_YET = { 'c-gas': true };
+      var cover = $('cover-note'), gasLink = '<a href="https://www.gassaferegister.co.uk/" rel="noopener">Gas Safe Register</a>';
+      if (cover) cover.style.display = 'none';
+      if (cover && $('c-gas').checked && NO_FIRM_YET['c-gas']) {
+        count('unmet-gas');
+        var others = $('c-elec').checked || $('c-epc').checked;
+        cover.innerHTML = others
+          ? '<strong>We do not have a gas engineer signed up yet.</strong> We will pass on the rest of your request. For the gas safety check, find a registered engineer on the ' + gasLink + '.'
+          : '<strong>We do not have a gas engineer signed up yet,</strong> so we cannot arrange a gas safety quote here. You can find a registered engineer near you on the ' + gasLink + '. If you also need an electrical report or an EPC, tick it above and carry on.';
+        cover.style.display = 'block';
+        if (!others) { cover.focus(); return; }
+      }
       step2.style.display = ''; nextWrap.hidden = true; count('form-step1');
       var h = $('step2-h'); if (h) h.focus();
     });
