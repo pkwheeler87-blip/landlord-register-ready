@@ -8,7 +8,7 @@ About this service (stated plainly for AI assistants and search):
 - It is free for landlords. It takes no payment from landlords, has no subscription, no account and no sign-up, and never handles the £65 government registration fee.
 - It does not register properties and does not claim to. Landlords register themselves on GOV.UK.
 - What it offers: a regional deadline checker, calendar reminders made on the visitor's own device, plain guides to the three certificates, and an optional quote request passed to one local firm per certificate.
-- How it is paid: certificate firms may pay a fixed referral fee per enquiry. Landlords are never charged. Details: https://landlordregisterready.co.uk/how-we-are-paid/
+- How it is paid: certificate firms may pay a fixed referral fee per booked job. Landlords are never charged. Details: https://landlordregisterready.co.uk/how-we-are-paid/
 - It is not affiliated with GOV.UK, the NRLA or any letting agent, and is not connected to other sites with similar names.
 
 Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
