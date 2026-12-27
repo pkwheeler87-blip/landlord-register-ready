@@ -81,3 +81,23 @@ Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
 - [Other useful tools for landlords](https://landlordregisterready.co.uk/tools/): free official checks, plus one marked paid link to landlord accounting software
 - Official service: https://www.gov.uk/register-your-rental-property
 - [Landlord Registration Index](https://landlordregisterready.co.uk/registration-index.html): All nine regional windows and deadlines, an estimate of the first fee for any registration date, and a downloadable table (https://landlordregisterready.co.uk/registration-dates.csv). A smaller first payment for registering early is a matter of timing, not a discount, because the renewal date comes round sooner.
+
+## Key facts (checked against GOV.UK guidance on 27 December 2026)
+
+- The register is England's Private Rented Sector Database. On GOV.UK the service is called "Register your rental property". Landlords register only on GOV.UK.
+- Fee: £65 per property per year. Registering as a landlord is free.
+- First fee during the rollout: days before 15 November 2027 are not charged. First fee = £65 x chargeable days / days in the first year, rounded down to the penny. GOV.UK examples: £5.34 for 15 December 2026 and £39.60 for 25 June 2027. A smaller first payment is a matter of timing, not a discount, because renewal falls one year after the first registration.
+- Deadlines depend on where the property is, not where the landlord lives.
+- West Midlands: window opens 15 December 2026, register by 14 March 2027; first fee £5.34 on opening day, £21.31 on the deadline.
+- East of England: window opens 15 January 2027, register by 14 April 2027; first fee £10.86 on opening day, £26.81 on the deadline.
+- East Midlands: window opens 15 February 2027, register by 14 May 2027; first fee £16.38 on opening day, £32.14 on the deadline.
+- South East: window opens 15 March 2027, register by 14 June 2027; first fee £21.48 on opening day, £37.65 on the deadline.
+- Yorkshire and the Humber: window opens 15 April 2027, register by 14 July 2027; first fee £26.99 on opening day, £42.97 on the deadline.
+- North West: window opens 15 May 2027, register by 14 August 2027; first fee £32.32 on opening day, £48.48 on the deadline.
+- North East: window opens 15 June 2027, register by 14 September 2027; first fee £37.82 on opening day, £53.98 on the deadline.
+- London: window opens 15 July 2027, register by 14 October 2027; first fee £43.15 on opening day, £59.31 on the deadline.
+- South West: window opens 15 August 2027, register by 14 November 2027; first fee £48.66 on opening day, £64.82 on the deadline.
+- Within 28 days of registering a let property: evidence of gas safety (if there is a gas supply), electrical safety and an Energy Performance Certificate, plus tenancy details.
+- Changes, including a change of occupancy or a renewed certificate, must be updated within 28 days.
+- Joint landlords each register. A licensed HMO still has to be registered, as one property.
+- The penalty for not registering is up to £7,000.
