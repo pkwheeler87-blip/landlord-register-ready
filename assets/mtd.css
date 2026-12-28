@@ -21,3 +21,6 @@
 .mtd .faq{margin-top:16px}
 .mtd [hidden]{display:none!important}
 @media(max-width:760px){.mtd .two{grid-template-columns:1fr}.mtd table.stack thead{display:none}.mtd table.stack,.stack tbody,.stack tr,.stack td{display:block}.mtd .stack tr{padding:13px 0;border-bottom:1px solid var(--line)}.mtd .stack td{padding:2px 0;border:0}.mtd .stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted);font-weight:400}}
+.mtd .numbered ul{margin:6px 0 0;padding-left:20px}.mtd ol.numbered ul li{display:list-item;counter-increment:none;border:0;padding:0;margin:4px 0}.mtd .numbered ul li::before{content:none}.mtd .two ol:not(.numbered){padding-left:22px;margin:0}.mtd .two ol:not(.numbered) li{margin:6px 0}
+.mtd .certs+h3{margin-top:30px}.mtd .cert p{margin:8px 0 0}.mtd .scroll{overflow-x:auto}.mtd table.eg{margin-top:6px;min-width:560px;max-width:760px}.mtd table.eg td:first-child{font-weight:400;white-space:nowrap}
+.mtd .ai{margin-top:16px;background:var(--bg)}.mtd .ai-top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.mtd .ai-top h3{margin:0}.mtd .ai pre{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15.5px/1.55 var(--body);max-width:46em}.mtd .ai p{margin:6px 0 0}

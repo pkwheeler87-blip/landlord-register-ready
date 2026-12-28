@@ -54,4 +54,9 @@ if(qf){var FREE={start:'<strong>Working out your start date:</strong> our <a hre
  var q=[];if($('q-vat').value==='?')q.push('Is VAT on top? It adds 20%, and you cannot claim it back unless you are VAT registered.');if(inc.indexOf('ret')<0)q.push('Is the yearly tax return included?');if(t==='accountant'&&inc.indexOf('soft')<0)q.push('Do I pay for software as well?');q.push('What will it cost after any opening offer ends?','How do I leave, and do I keep my records?');if(t==='accountant')q.push('Which professional body supervises you?');
  o.innerHTML=H+'<p><strong>Ask before you agree</strong></p><ul>'+q.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
  qf.addEventListener('input',qs);qf.addEventListener('change',qs);qs()}
+var at=$('aitabs');if(at){var cs=document.querySelectorAll('[data-ai]'),show=function(k){cs.forEach(function(c){c.hidden=c.dataset.ai!==k});at.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)})};
+ at.hidden=false;show('se');at.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.k)});
+ document.querySelectorAll('[data-copy]').forEach(function(b){b.hidden=false;b.addEventListener('click',function(){var p=$(b.dataset.copy),s=document.querySelector('[data-said="'+b.dataset.copy+'"]'),
+  ok=function(){s.textContent='Copied. Now paste it into your AI.'},no=function(){var r=document.createRange();r.selectNodeContents(p);var g=getSelection();g.removeAllRanges();g.addRange(r);var d=false;try{d=document.execCommand('copy')}catch(e){}d?ok():s.textContent='The text is selected. Copy it from your menu.'};
+  navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(p.textContent).then(ok,no):no()})})}
 })();
