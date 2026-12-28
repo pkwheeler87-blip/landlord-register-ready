@@ -57,7 +57,7 @@
 
   // Postcode lookup: finds the region from the property's postcode using postcodes.io.
   var PCR = { 'West Midlands': 'wm', 'East of England': 'ee', 'East Midlands': 'em', 'South East': 'se', 'Yorkshire and The Humber': 'yh', 'North West': 'nw', 'North East': 'ne', 'London': 'ln', 'South West': 'sw' };
-  var AREAS = { Birmingham: 'birmingham', Coventry: 'coventry', Dudley: 'dudley', Sandwell: 'sandwell', Solihull: 'solihull', Walsall: 'walsall', Wolverhampton: 'wolverhampton' };
+  var AREAS = { Birmingham: 'birmingham', Coventry: 'coventry', Dudley: 'dudley', Sandwell: 'sandwell', Solihull: 'solihull', Walsall: 'walsall', Wolverhampton: 'wolverhampton', Cambridge: 'cambridge', Colchester: 'colchester', Ipswich: 'ipswich', Luton: 'luton', Norwich: 'norwich', Peterborough: 'peterborough', 'Southend-on-Sea': 'southend-on-sea' };
   if ($('pc-form')) $('pc-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var out = $('pc-out'), raw = $('pc-in').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -192,11 +192,15 @@
   if (/[?&]src=acct(?:&|$)/.test(window.location.search)) count('accountant-scan');
   if (/[?&]src=agent(?:&|$)/.test(window.location.search)) count('agent-scan');
   // A partner firm's own link: /?src=acct-firm-name or /?src=agent-firm-name
-  var pr = /[?&]src=(acct|agent)-([a-z0-9-]{2,40})(?:&|$)/.exec(window.location.search);
+  // A regional card: /?src=landlord-ee, acct-ee or agent-ee. Counted in the card's total and in a total for that region.
+  var rg = /[?&]src=(landlord|acct|agent)-(wm|ee|em|se|yh|nw|ne|ln|sw)(?:&|$)/.exec(window.location.search);
+  if (rg) { var rk = { landlord: 'landlord-scan', acct: 'accountant-scan', agent: 'agent-scan' }[rg[1]]; count(rk); count(rk + '-' + rg[2]); }
+  var pr = rg ? null : /[?&]src=(acct|agent)-([a-z0-9-]{2,40})(?:&|$)/.exec(window.location.search);
   if (pr) { count(pr[1] === 'acct' ? 'accountant-scan' : 'agent-scan'); count('ref-' + pr[1] + '-' + pr[2]); }
   // Remember which card, newsletter or firm link this visit came from, for this tab only, so an enquiry can record it.
   var ch = /[?&]src=((?:acct|agent)(?:-[a-z0-9-]{2,40})?|landlord|news|agentnews)(?:&|$)/.exec(window.location.search);
-  if (ch) { try { sessionStorage.setItem('lrr-src', ch[1]); } catch (e) {} }
+  if (rg) { try { sessionStorage.setItem('lrr-src', rg[1]); } catch (e) {} }
+  else if (ch) { try { sessionStorage.setItem('lrr-src', ch[1]); } catch (e) {} }
   if (/[?&]src=landlord(?:&|$)/.test(window.location.search)) count('landlord-scan');
   if (/[?&]src=news(?:&|$)/.test(window.location.search)) count('newsletter-visit');
   if (/[?&]src=agentnews(?:&|$)/.test(window.location.search)) count('agent-newsletter-visit');
