@@ -109,3 +109,14 @@ Key facts, taken from GOV.UK guidance and last checked 22 December 2026:
 - Joint landlords each register. A licensed HMO still has to be registered, as one property.
 - The penalty for not registering is up to £7,000.
 - [Landlord register checklist 2027 (PDF)](https://landlordregisterready.co.uk/landlord-register-checklist-2027.pdf): one page with all nine regional deadlines and what to get ready
+
+## MTD Ready: Making Tax Digital for Income Tax
+
+A section of this site for self-employed people and landlords. Not HMRC and not tax advice. Checked 28 December 2026.
+
+- [Start-date check](https://landlordregisterready.co.uk/mtd/): over £50,000 in 2024 to 2025 means 6 April 2026; over £30,000 in 2025 to 2026 means 6 April 2027; over £20,000 in 2026 to 2027 means 6 April 2028. Income is self-employment plus property, before expenses.
+- [What counts as income](https://landlordregisterready.co.uk/mtd/what-counts/)
+- [How to do it free](https://landlordregisterready.co.uk/mtd/free/): using My Tax Digital, which is run by another company.
+- [Software and accountant prices](https://landlordregisterready.co.uk/mtd/prices/): a full year, with VAT added where it is extra.
+- [Do it or pay](https://landlordregisterready.co.uk/mtd/do-it-or-pay/) and [check a quote](https://landlordregisterready.co.uk/mtd/check-a-quote/)
+- [Deadlines](https://landlordregisterready.co.uk/mtd/deadlines/): updates are due 7 August, 7 November, 7 February and 7 May. The yearly return is due 31 January.
