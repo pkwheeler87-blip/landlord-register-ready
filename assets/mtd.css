@@ -1,7 +1,13 @@
 /* Making Tax Digital section. Loaded only by the pages under /mtd/, after site.css. */
-.subnav{background:var(--surface);border-bottom:1px solid var(--line);font-size:15.5px}
-.subnav .wrap{display:flex;flex-wrap:wrap;gap:0 20px}.subnav a{padding:10px 0;min-height:44px;text-decoration:none;font-weight:500}.subnav a:hover{text-decoration:underline}
-.subnav a[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--amber)}
+/* MTD Ready has its own colours: plum with burnt orange. Changing these variables recolours the whole section. */
+:root{--bg:#f7f3f8;--surface:#fff;--soft:#eee4f0;--ink:#24122a;--muted:#655669;--line:#e0d4e3;--brand:#5b2163;--btn:#5b2163;--btn-ink:#fff;--amber:#a8420f;--amber-bg:#fde9dc;--head:#5b2163}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170f1a;--surface:#221727;--soft:#2e2034;--ink:#f1e8f3;--muted:#b9a8be;--line:#403046;--brand:#dcaee8;--btn:#dcaee8;--btn-ink:#2a0f30;--amber:#f5a06c;--amber-bg:#43230f;--head:#45184c}}
+:root[data-theme="dark"]{--bg:#170f1a;--surface:#221727;--soft:#2e2034;--ink:#f1e8f3;--muted:#b9a8be;--line:#403046;--brand:#dcaee8;--btn:#dcaee8;--btn-ink:#2a0f30;--amber:#f5a06c;--amber-bg:#43230f;--head:#45184c}
+.parent{background:var(--surface);font-size:14.5px;color:var(--muted)}.parent a{display:inline-block;padding:7px 0;font-weight:500}
+.mtd-head{background:var(--head)}.mtd-head .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-top:8px}.mtd-head .mark{color:#fff;font-size:22px;padding:8px 0}
+.mtd-head :focus-visible{outline-color:#ffc29b}
+.subnav{display:flex;flex-wrap:wrap;gap:0 20px;margin-left:auto;font-size:15.5px}.subnav a{color:#f3e6f6;padding:12px 0;min-height:44px;text-decoration:none;font-weight:500}.subnav a:hover{text-decoration:underline}
+.subnav a[aria-current]{color:#fff;font-weight:600;box-shadow:inset 0 -4px 0 #ff9a5c}
 .mtd *{min-width:0}.mtd h1{font-size:clamp(30px,5vw,46px);font-weight:700;letter-spacing:-.01em}.mtd .lead{font-size:19px;color:var(--muted);max-width:36em;margin:14px 0 0}
 .mtd .head{padding:38px 0 30px}.mtd .band h3{font-size:20px;margin:22px 0 6px}.mtd .band p{max-width:42em}.mtd .band ul{padding-left:22px;max-width:42em}.mtd .band li{margin:6px 0}
 .mtd .two{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px;align-items:start}.mtd .two>*>:first-child{margin-top:0}

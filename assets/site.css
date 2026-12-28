@@ -28,6 +28,7 @@ header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;pa
 nav.main{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto;font-size:15.5px}
 nav.main a{text-decoration:none;font-weight:500;padding:4px 0}
 nav.main a:hover{text-decoration:underline}
+nav.main a.mtd-tab{background:#5b2163;color:#fff;padding:4px 12px;border-radius:7px}
 .indep{background:var(--soft);font-size:14.5px;color:var(--muted);padding:7px 0}
 .hero{padding:44px 0 36px}
 .hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
