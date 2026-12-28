@@ -17,7 +17,7 @@ var c=$('chk');
 if(c){var run=function(){
  var o=$('chk-out'),a={a24:num('c-24'),a25:num('c-25'),a26:num('c-26')},v=[a.a24,a.a25,a.a26];
  if(v.some(function(x){return x!==null&&!(x>=0)})){fill(o,'Check the numbers','Something is not right',['Use amounts of £0 or more.']);return}
- if(v.every(function(x){return x===null})){fill(o,'Your start date','Fill in the boxes above',['Use the total before expenses, not your profit.','Add rent from property to self-employed income.']);return}
+ if(v.every(function(x){return x===null})){fill(o,'Your start date','Fill in the boxes above',['Use the total before expenses, not your profit.','If you are also a landlord, add the rent your tenants paid you.']);return}
  var y=start(a),ex=$('c-ex').checked,h=ex?'You ticked a circumstance that can mean an exemption or a delay. Check it on GOV.UK before you do anything else.':'A guide, not tax advice. HMRC works from the tax returns you send.';
  // A later year can only be trusted once the earlier ones are known
  var gap=(y===0&&v.indexOf(null)>-1)||(y===2027&&a.a24===null)||(y===2028&&(a.a24===null||a.a25===null));
