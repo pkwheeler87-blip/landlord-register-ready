@@ -245,6 +245,8 @@
       // Postcode areas where an approved gas engineer takes requests (Fact Services, approved 28 Dec 2026).
       var GAS_AREAS = { WS: 1, WV: 1, DY: 1, TF: 1 };
       var pcArea = (($('f-postcode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^[A-Z]{1,2}/) || [''])[0];
+      // Anonymous demand count: postcode area (letters only, never the full postcode) by certificate.
+      if (pcArea) { [['c-gas', 'gas'], ['c-elec', 'eicr'], ['c-epc', 'epc']].forEach(function (c) { if ($(c[0]).checked) { count('dem-' + c[1]); count('dem-' + pcArea.toLowerCase() + '-' + c[1]); } }); }
       if (cover && $('c-gas').checked && NO_FIRM_YET['c-gas'] && !GAS_AREAS[pcArea]) {
         count('unmet-gas');
         var others = $('c-elec').checked || $('c-epc').checked;
