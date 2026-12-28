@@ -47,7 +47,7 @@ if(qf){var FREE={start:'<strong>Working out your start date:</strong> our <a hre
  if(p===null){o.innerHTML='<h3>Your result</h3><p>Enter the price and it will appear here.</p>';return}
  if(!(p>=0)){o.innerHTML='<h3>Check the price</h3><p>Use £0 or more.</p>';return}
  var y=p*($('q-per').value==='m'?12:1)*($('q-vat').value==='plus'?1.2:1),l=PD.filter(function(x){return x.t===t}).sort(function(a,b){return a.y-b.y}),lo=l[0].y,hi=l[l.length-1].y,n=l.filter(function(x){return x.y<=y}).length;
- var H='<h3>'+gbp(Math.round(y*100)/100)+' a year</h3><p>'+(y>hi?'That is above every price we list for this kind of help.':y<lo?'That is below every price we list for this kind of help.':n+' of the '+l.length+' options we list cost this or less.')+' Listed prices run from '+(lo?gbp(lo):'free')+' to '+gbp(hi)+' a year.</p>';
+ var H='<h3>'+gbp(Math.round(y*100)/100)+' a year</h3><p>'+(y>hi?'That is above the advertised prices we list. Your quote may include work that those prices leave out.':y<lo?'That is below the advertised prices we list. Check what it leaves out.':n+' of the '+l.length+' options we list cost this or less.')+' Listed prices run from '+(lo?gbp(lo):'free')+' to '+gbp(hi)+' a year.</p>';
  var inc=[].map.call(qf.querySelectorAll('[name=inc]:checked'),function(x){return x.value}),f=inc.filter(function(x){return FREE[x]}),g=inc.filter(function(x){return PAY[x]});
  if(f.length)H+='<p><strong>Parts you could get free</strong></p><ul>'+f.map(function(x){return '<li>'+FREE[x]+'</li>'}).join('')+'</ul>';
  if(g.length)H+='<p><strong>Parts to look at closely</strong></p><ul>'+g.map(function(x){return '<li>'+PAY[x]+'</li>'}).join('')+'</ul>';
