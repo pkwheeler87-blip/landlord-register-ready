@@ -242,12 +242,15 @@
       var cover = $('cover-note'), gasLink = '<a href="https://www.gassaferegister.co.uk/" rel="noopener">Gas Safe Register</a>';
       var affGas = ' Or book online with <a id="aff-gas" href="https://www.awin1.com/cread.php?awinmid=25022&awinaffid=3197087" target="_blank" rel="sponsored nofollow noopener">Energy Performance Certificates UK</a>, a national booking service. We earn a commission if you book through that link.';
       if (cover) cover.style.display = 'none';
-      if (cover && $('c-gas').checked && NO_FIRM_YET['c-gas']) {
+      // Postcode areas where an approved gas engineer takes requests (Fact Services, approved 28 Dec 2026).
+      var GAS_AREAS = { WS: 1, WV: 1, DY: 1, TF: 1 };
+      var pcArea = (($('f-postcode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^[A-Z]{1,2}/) || [''])[0];
+      if (cover && $('c-gas').checked && NO_FIRM_YET['c-gas'] && !GAS_AREAS[pcArea]) {
         count('unmet-gas');
         var others = $('c-elec').checked || $('c-epc').checked;
         cover.innerHTML = others
-          ? '<strong>We do not have a gas engineer signed up yet.</strong> We will pass on the rest of your request. For the gas safety check, find a registered engineer on the ' + gasLink + '.' + affGas
-          : '<strong>We do not have a gas engineer signed up yet,</strong> so we cannot arrange a gas safety quote here. You can find a registered engineer near you on the ' + gasLink + '.' + affGas + ' If you also need an electrical report or an EPC, tick it above and carry on.';
+          ? '<strong>We do not have a gas engineer for your area yet.</strong> We will pass on the rest of your request. For the gas safety check, find a registered engineer on the ' + gasLink + '.' + affGas
+          : '<strong>We do not have a gas engineer for your area yet,</strong> so we cannot arrange a gas safety quote here. You can find a registered engineer near you on the ' + gasLink + '.' + affGas + ' If you also need an electrical report or an EPC, tick it above and carry on.';
         cover.style.display = 'block';
         var ag = $('aff-gas'); if (ag) ag.addEventListener('click', function () { count('aff-gas'); });
         if (!others) { cover.focus(); return; }
