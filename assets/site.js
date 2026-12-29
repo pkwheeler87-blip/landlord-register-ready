@@ -92,7 +92,9 @@
     if (typeof count === 'function') count('card-scan');
     var cb = $('cal-btn'); if (cb && cb.scrollIntoView) cb.scrollIntoView({ block: 'center' });
   } else {
-    show($('region').value || 'wm');
+    // Links from our own pages pick a region without counting as a card scan: /?rg=wm
+    var qg = (window.location.search.match(/[?&]rg=([a-z]{2})(?:&|$)/) || [])[1];
+    if (qg && REGIONS[qg]) { $('region').value = qg; show(qg); } else { show($('region').value || 'wm'); }
   }
 
   // Calendar file built in the browser: nothing is sent anywhere.
