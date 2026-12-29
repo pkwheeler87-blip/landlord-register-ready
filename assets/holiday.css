@@ -6,3 +6,5 @@
 .subnav a{color:#e3f0fa}
 .mtd .certs .card h3{margin-top:0}
 .mtd #known .two{margin-top:20px}
+.mtd .numbered p+p{margin-top:8px}
+.subnav a[aria-current]{box-shadow:inset 0 -4px 0 #ffd166}
