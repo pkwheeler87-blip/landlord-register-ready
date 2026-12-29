@@ -178,3 +178,6 @@ footer.site strong{color:var(--ink)}
 .pc-out{margin:12px 0 0;padding:12px 14px;border-radius:8px;background:var(--soft);font-weight:600}
 .pc-out a{font-weight:600}
 .pc-note{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+.cols2{columns:2;column-gap:28px;padding-left:20px;margin:6px 0 14px}.cols2 li{break-inside:avoid;margin-bottom:6px}@media(max-width:640px){.cols2{columns:1}}
+#guides h3{font-size:18px;margin:18px 0 6px}
