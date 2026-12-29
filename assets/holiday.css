@@ -1,0 +1,8 @@
+/* Holiday Lets section. Loaded only under /holiday-lets/, after site.css and mtd.css. Sea blue with sunny yellow, so it is not mistaken for the landlord or MTD pages. */
+:root{--bg:#f1f6fa;--surface:#fff;--soft:#dfebf4;--ink:#0f2233;--muted:#506373;--line:#cddce8;--brand:#12507f;--btn:#12507f;--btn-ink:#fff;--amber:#8a5a00;--amber-bg:#fff2cf;--head:#12507f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c161e;--surface:#14222d;--soft:#1b2e3c;--ink:#e4eef6;--muted:#9fb3c3;--line:#2a4153;--brand:#8cc8f2;--btn:#8cc8f2;--btn-ink:#08202f;--amber:#ffd166;--amber-bg:#3a2e0e;--head:#0e3d61}}
+:root[data-theme="dark"]{--bg:#0c161e;--surface:#14222d;--soft:#1b2e3c;--ink:#e4eef6;--muted:#9fb3c3;--line:#2a4153;--brand:#8cc8f2;--btn:#8cc8f2;--btn-ink:#08202f;--amber:#ffd166;--amber-bg:#3a2e0e;--head:#0e3d61}
+.mtd-head :focus-visible{outline-color:#ffd166}
+.subnav a{color:#e3f0fa}
+.mtd .certs .card h3{margin-top:0}
+.mtd #known .two{margin-top:20px}

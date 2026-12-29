@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Landlord Register Ready//Holiday Lets//EN
+BEGIN:VEVENT
+UID:holiday-let-register-2027@landlordregisterready.co.uk
+DTSTAMP:20261229T230000Z
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Holiday let register launches (England)
+DESCRIPTION:Check GOV.UK for when you must register\, the fee and what you need.\nhttps://landlordregisterready.co.uk/holiday-lets/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Holiday let register launches
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
