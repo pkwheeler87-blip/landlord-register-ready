@@ -201,6 +201,9 @@
   var ch = /[?&]src=((?:acct|agent)(?:-[a-z0-9-]{2,40})?|landlord|news|agentnews)(?:&|$)/.exec(window.location.search);
   if (rg) { try { sessionStorage.setItem('lrr-src', rg[1]); } catch (e) {} }
   else if (ch) { try { sessionStorage.setItem('lrr-src', ch[1]); } catch (e) {} }
+  // A town page can pre-tick one certificate: /?c=epc
+  var qc = (window.location.search.match(/[?&]c=(gas|elec|epc)(?:&|$)/) || [])[1];
+  if (qc && $('c-' + qc)) { $('c-' + qc).checked = true; count('town-' + qc); }
   if (/[?&]src=landlord(?:&|$)/.test(window.location.search)) count('landlord-scan');
   if (/[?&]src=news(?:&|$)/.test(window.location.search)) count('newsletter-visit');
   if (/[?&]src=agentnews(?:&|$)/.test(window.location.search)) count('agent-newsletter-visit');
