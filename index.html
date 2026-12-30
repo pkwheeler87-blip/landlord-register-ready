@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://landlordregisterready.co.uk/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20261230h">
+<link rel="stylesheet" href="assets/site.css?v=20261230i">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Landlord Register Ready", "url": "https://landlordregisterready.co.uk/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this the official register?", "acceptedAnswer": {"@type": "Answer", "text": "No. The register is the government's Register your rental property service on GOV.UK. This is an independent website that explains the deadlines and helps you get the certificates the register asks for. You always register on GOV.UK yourself."}}, {"@type": "Question", "name": "Does it cost anything to use this site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Landlords pay nothing to us. The firms we refer you to may pay us a fee. See how we're paid."}}, {"@type": "Question", "name": "Do I have to use a firm you suggest?", "acceptedAnswer": {"@type": "Answer", "text": "No. Any Gas Safe registered engineer, qualified electrician or accredited energy assessor can issue the certificates. Use whoever you like."}}, {"@type": "Question", "name": "Can I register before my region's window opens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GOV.UK guidance says you can register a property early, as long as it is done by your region's deadline."}}, {"@type": "Question", "name": "Does this apply in Scotland, Wales or Northern Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "No. This register covers England only. Scotland, Wales and Northern Ireland run their own landlord registration schemes."}}, {"@type": "Question", "name": "Who has to register?", "acceptedAnswer": {"@type": "Answer", "text": "Private landlords in England whose property is let on an assured or regulated tenancy. Joint landlords each register. Check the official guidance for your own situation."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Landlord Register Ready", "url": "https://landlordregisterready.co.uk/", "description": "Independent, free guide to England's landlord register: regional deadlines, calendar reminders and the certificates needed. Not a government website. Landlords are never charged.", "foundingDate": "2026-12", "founder": {"@type": "Person", "name": "Paul Wheeler"}, "email": "hello@landlordregisterready.co.uk", "telephone": "+443330414911", "address": {"@type": "PostalAddress", "streetAddress": "New House Art Space, Fays Passage", "addressLocality": "Guildford", "postalCode": "GU1 4SQ", "addressCountry": "GB"}, "areaServed": "England"}</script>
@@ -96,7 +96,7 @@
 
 <section class="band alt" id="deadlines">
   <div class="wrap">
-    <h2>Nine regions, nine deadlines</h2>
+    <h2>Your region's deadline</h2>
     <p class="intro">The register is opening one region at a time. Each region gets a three-month window, and your deadline depends on where the property is, not where you live. You can register early.</p>
     <form class="pc" id="pc-form" novalidate>
       <div class="field"><label for="pc-in">Rental property postcode</label>
@@ -126,6 +126,7 @@
         <button class="row" type="button" data-r="sw" aria-pressed="false"><span class="name">South West <small class="num">15 Aug to 14 Nov 2027</small></span><span class="by" hidden>14 Nov 2027</span><span class="track"><span class="bar" style="left:70.41%;width:25.21%"></span></span></button>
       </div>
     </div>
+    <button type="button" class="cal" id="tl-all" aria-expanded="false" aria-controls="timeline" hidden>See all nine regions</button>
     <div class="tl-remind"><button type="button" class="cal solid" id="cal-btn-2" aria-expanded="false" aria-controls="remind-panel">Create a reminder</button><div class="remind-panel" id="remind-panel" hidden>
         <p class="rp-head">Choose your reminders</p>
         <label class="rp"><input type="checkbox" id="rm-deadline" checked> <span>Registration deadline for your region, plus a yearly check after it</span></label>
@@ -142,7 +143,7 @@
         <p class="cal-note">Made on your device. We never see or store these dates.</p>
       </div></div>
     <p class="tl-note">Your region is set by the property's local council. <a href="https://www.gov.uk/find-local-council">Find the council on GOV.UK</a> if you are near a boundary. Dates are from GOV.UK guidance, checked 22 December 2026.</p>
-  <p class="region-links"><strong>Guides by region:</strong> <a href="deadlines/west-midlands/">West Midlands</a> &middot; <a href="deadlines/east-of-england/">East of England</a> &middot; <a href="deadlines/east-midlands/">East Midlands</a> &middot; <a href="deadlines/south-east/">South East</a> &middot; <a href="deadlines/yorkshire-and-the-humber/">Yorkshire and the Humber</a> &middot; <a href="deadlines/north-west/">North West</a> &middot; <a href="deadlines/north-east/">North East</a> &middot; <a href="deadlines/london/">London</a> &middot; <a href="deadlines/south-west/">South West</a></p>
+    <details class="how" id="region-guides"><summary>Guides for each region</summary><p class="region-links"><a href="deadlines/west-midlands/">West Midlands</a> &middot; <a href="deadlines/east-of-england/">East of England</a> &middot; <a href="deadlines/east-midlands/">East Midlands</a> &middot; <a href="deadlines/south-east/">South East</a> &middot; <a href="deadlines/yorkshire-and-the-humber/">Yorkshire and the Humber</a> &middot; <a href="deadlines/north-west/">North West</a> &middot; <a href="deadlines/north-east/">North East</a> &middot; <a href="deadlines/london/">London</a> &middot; <a href="deadlines/south-west/">South West</a></p></details>
   </div>
 </section>
 
@@ -229,6 +230,16 @@
             <div class="tick"><input type="checkbox" id="c-elec" name="electrical_safety" value="Yes"><label for="c-elec">Electrical safety report (EICR)</label></div>
             <div class="tick"><input type="checkbox" id="c-epc" name="epc" value="Yes"><label for="c-epc">Energy Performance Certificate (EPC)</label></div>
           </fieldset>
+          <div class="field full guide" id="guide">
+            <strong>What West Midlands firms advertise</strong>
+            <ul>
+              <li>Gas safety certificate: usually <b>£50 to £120</b></li>
+              <li>Electrical report (EICR): usually <b>£100 to £250</b></li>
+              <li>EPC: usually <b>£50 to £90</b></li>
+            </ul>
+            <small>A guide only, from prices local firms published in December 2026. Some add VAT. Bigger homes cost more. The firm gives you its own price before you decide.</small>
+            <div id="near" role="status" hidden></div>
+          </div>
           <div class="full" id="next-wrap" hidden><button class="btn" type="button" id="f-next">Next: where to send your quote</button></div>
         </div>
         <div class="form-grid" id="step2" style="margin-top:16px">
@@ -319,7 +330,7 @@
     </nav>
   </div>
 </footer>
-<script src="assets/site.js?v=20261229b" defer></script>
+<script src="assets/site.js?v=20261230a" defer></script>
 <script src="assets/fee.js?v=20261227b" defer></script>
 </body>
 </html>

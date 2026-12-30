@@ -185,3 +185,7 @@ footer.site strong{color:var(--ink)}
 
 .vid{margin:18px 0 26px}.vid video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0f4c45}.vid .vid-tall{display:none}@media(max-width:560px){.vid .vid-wide{display:none}.vid .vid-tall{display:block;width:auto;max-width:100%;max-height:78vh;margin:0 auto}}
 .vid~h3{font-size:18px;margin:20px 0 4px}
+
+.tl.one .axis,.tl.one .grid-lines,.tl.one .row[aria-pressed="false"]{display:none}
+.guide{background:var(--soft);border-radius:8px;padding:12px 16px}.guide ul{margin:6px 0 8px;padding-left:20px}.guide li{margin-bottom:3px}#near p{margin:10px 0 0;font-weight:600}#near .yes{color:var(--brand)}
+#region-guides{margin-top:18px}.assure a{overflow-wrap:anywhere}

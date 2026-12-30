@@ -55,13 +55,23 @@
 
   $('region').addEventListener('change', function () { show(this.value); });
 
+  // Show only the chosen region until the visitor asks for the rest. Without JavaScript all nine show.
+  var tl = $('timeline'), tlAll = $('tl-all');
+  function allRegions(open) {
+    if (!tl || !tlAll) return;
+    tl.classList.toggle('one', !open);
+    tlAll.setAttribute('aria-expanded', String(open));
+    tlAll.textContent = open ? 'Show only my region' : 'See all nine regions';
+  }
+  if (tl && tlAll) { tlAll.hidden = false; allRegions(false); tlAll.addEventListener('click', function () { allRegions(tl.classList.contains('one')); }); }
+
   // Postcode lookup: finds the region from the property's postcode using postcodes.io.
   var PCR = { 'West Midlands': 'wm', 'East of England': 'ee', 'East Midlands': 'em', 'South East': 'se', 'Yorkshire and The Humber': 'yh', 'North West': 'nw', 'North East': 'ne', 'London': 'ln', 'South West': 'sw' };
   var AREAS = { Birmingham: 'birmingham', Coventry: 'coventry', Dudley: 'dudley', Sandwell: 'sandwell', Solihull: 'solihull', Walsall: 'walsall', Wolverhampton: 'wolverhampton', Cambridge: 'cambridge', Colchester: 'colchester', Ipswich: 'ipswich', Luton: 'luton', Norwich: 'norwich', Peterborough: 'peterborough', 'Southend-on-Sea': 'southend-on-sea' };
   if ($('pc-form')) $('pc-form').addEventListener('submit', function (ev) {
     ev.preventDefault();
     var out = $('pc-out'), raw = $('pc-in').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-    function say(t) { out.textContent = t; out.hidden = false; }
+    function say(t) { out.textContent = t; out.hidden = false; if (/list below/.test(t)) allRegions(true); }
     if (!/^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/.test(raw)) { say('Enter the full postcode of the rental property, for example B17 8LG.'); return; }
     say('Looking that up…');
     fetch('https://api.postcodes.io/postcodes/' + encodeURIComponent(raw)).then(function (r) { return r.json(); }).then(function (d) {
@@ -71,7 +81,7 @@
       var id = PCR[x.region], r = REGIONS[id]; show(id);
       out.textContent = x.postcode + ' is in ' + (x.admin_district ? x.admin_district + ', ' : '') + x.region + '. Register by ' + long.format(utc(r.e)) + '. ';
       if (AREAS[x.admin_district]) { var l = document.createElement('a'); l.href = 'areas/' + AREAS[x.admin_district] + '/'; l.textContent = 'What ' + x.admin_district + ' landlords need to know'; out.appendChild(l); }
-      if ($('f-postcode') && !$('f-postcode').value.trim()) $('f-postcode').value = x.postcode;
+      if ($('f-postcode') && !$('f-postcode').value.trim()) { $('f-postcode').value = x.postcode; near(); }
       out.hidden = false; count('postcode-lookup');
     }).catch(function () { say('The lookup is not responding. Pick your region from the list below.'); });
   });
@@ -230,6 +240,36 @@
     cnt.value = '5 or more'; portfolio(); count('portfolio-click');
   });
   portfolio();
+  // Which postcode districts our approved firms take requests for. Source: the Firms sheet, rows approved by Paul.
+  // Last updated 30 Dec 2026. A bare area ('IP') means every district in it; [from, to] pairs are district numbers.
+  var COVER = {
+    'c-gas': { WS: 1, WV: 1, DY: 1, TF: 1 },
+    'c-elec': { WV: [[1, 14]], WS: [[1, 6], [10, 12]], DY: [[3, 3]], TF: [[1, 8], [10, 12]], ST: [[16, 21]], IP: 1, CO: 1 },
+    'c-epc': { B: [[26, 28], [36, 37], [40, 40], [90, 94]], NN: 1, NG: 1, DE: 1, LN: 1, LE: 1, S: 1, DN: 1, IP: [[1, 10], [14, 14], [21, 22], [24, 25]], NR: [[1, 18], [35, 35]] }
+  };
+  var WHO = { 'c-gas': 'a gas engineer', 'c-elec': 'an electrician', 'c-epc': 'an EPC assessor' };
+  function covered(id, area, num) {
+    var c = COVER[id][area]; if (!c) return false; if (c === 1) return true;
+    return c.some(function (r) { return num >= r[0] && num <= r[1]; });
+  }
+  function near() {
+    var box = $('near'); if (!box) return;
+    var m = /^([A-Z]{1,2})(\d{1,2})[A-Z]?\d[A-Z]{2}$/.exec($('f-postcode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''));
+    var ids = ['c-gas', 'c-elec', 'c-epc'].filter(function (id) { return $(id).checked; });
+    if (!m || !ids.length) { box.hidden = true; box.textContent = ''; return; }
+    var yes = [], no = [];
+    ids.forEach(function (id) { (covered(id, m[1], +m[2]) ? yes : no).push(WHO[id]); });
+    box.textContent = '';
+    function line(cls, t) { var p = document.createElement('p'); p.className = cls; p.textContent = t; box.appendChild(p); }
+    if (yes.length) line('yes', 'We have ' + yes.join(' and ') + ' covering ' + m[1] + m[2] + '.');
+    if (no.indexOf(WHO['c-gas']) > -1) line('no', 'We don\'t have a gas engineer for ' + m[1] + m[2] + ' yet. You can find one on the Gas Safe Register.');
+    var rest = no.filter(function (x) { return x !== WHO['c-gas']; });
+    if (rest.length) line('no', 'We don\'t have ' + rest.join(' or ') + ' for ' + m[1] + m[2] + ' yet. You can still ask. We\'ll look for one, and email you if we can\'t find anyone.');
+    box.hidden = false;
+  }
+  ['c-gas', 'c-elec', 'c-epc'].forEach(function (id) { $(id).addEventListener('change', near); });
+  $('f-postcode').addEventListener('input', near);
+  near();
   // Two steps: the property first, contact details second. Without JavaScript the whole form shows.
   var step2 = $('step2'), nextWrap = $('next-wrap'), nextBtn = $('f-next');
   if (step2 && nextWrap && nextBtn) {
