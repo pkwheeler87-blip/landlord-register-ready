@@ -298,6 +298,7 @@
     // Until a real Web3Forms access key is set, say so plainly and send nothing.
     if ($('f-key').value === 'WEB3FORMS_ACCESS_KEY') {
       ev.preventDefault();
+      notice.innerHTML = '<strong>Sorry, that did not send.</strong> Nothing has been stored. Please email <a href="mailto:hello@landlordregisterready.co.uk">hello@landlordregisterready.co.uk</a> instead.';
       notice.style.display = 'block'; notice.focus();
       return;
     }
