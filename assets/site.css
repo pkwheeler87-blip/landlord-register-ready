@@ -182,3 +182,6 @@ footer.site strong{color:var(--ink)}
 
 .cols2{columns:2;column-gap:28px;padding-left:20px;margin:6px 0 14px}.cols2 li{break-inside:avoid;margin-bottom:6px}@media(max-width:640px){.cols2{columns:1}}
 #guides h3{font-size:18px;margin:18px 0 6px}
+
+.vid{margin:18px 0 26px}.vid video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#0f4c45}.vid .vid-tall{display:none}@media(max-width:560px){.vid .vid-wide{display:none}.vid .vid-tall{display:block;width:auto;max-width:100%;max-height:78vh;margin:0 auto}}
+.vid~h3{font-size:18px;margin:20px 0 4px}
