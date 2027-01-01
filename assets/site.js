@@ -243,7 +243,7 @@
   // Which postcode districts our approved firms take requests for. Source: the Firms sheet, rows approved by Paul.
   // Last updated 30 Dec 2026. A bare area ('IP') means every district in it; [from, to] pairs are district numbers.
   var COVER = {
-    'c-gas': { WS: 1, WV: 1, DY: 1, TF: 1 },
+    'c-gas': { WS: 1, WV: 1, DY: 1, TF: 1, LN: [[1, 13]], PE: [[10, 25]], NG: [[22, 24], [31, 34]], DN: [[21, 21]] },
     'c-elec': { WV: [[1, 14]], WS: [[1, 6], [10, 12]], DY: [[3, 3]], TF: [[1, 8], [10, 12]], ST: [[16, 21]], IP: 1, CO: 1 },
     'c-epc': { B: [[26, 28], [36, 37], [40, 40], [90, 94]], NN: 1, NG: 1, DE: 1, LN: 1, LE: 1, S: 1, DN: 1, IP: [[1, 10], [14, 14], [21, 22], [24, 25]], NR: [[1, 18], [35, 35]] }
   };
@@ -291,12 +291,12 @@
       var cover = $('cover-note'), gasLink = '<a href="https://www.gassaferegister.co.uk/" rel="noopener">Gas Safe Register</a>';
       var affGas = ' Or book online with <a id="aff-gas" href="https://www.awin1.com/cread.php?awinmid=25022&awinaffid=3197087" target="_blank" rel="sponsored nofollow noopener">Energy Performance Certificates UK</a>, a national booking service. We earn a commission if you book through that link.';
       if (cover) cover.style.display = 'none';
-      // Postcode areas where an approved gas engineer takes requests (Fact Services, approved 28 Dec 2026).
-      var GAS_AREAS = { WS: 1, WV: 1, DY: 1, TF: 1 };
+      // Gas requests are taken only where an approved gas engineer covers the postcode: see COVER['c-gas'] above.
+      var pcNum = +((($('f-postcode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^[A-Z]{1,2}(\d{1,2})[A-Z]?\d[A-Z]{2}$/) || [])[1] || 0);
       var pcArea = (($('f-postcode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^[A-Z]{1,2}/) || [''])[0];
       // Anonymous demand count: postcode area (letters only, never the full postcode) by certificate.
       if (pcArea) { [['c-gas', 'gas'], ['c-elec', 'eicr'], ['c-epc', 'epc']].forEach(function (c) { if ($(c[0]).checked) { count('dem-' + c[1]); count('dem-' + pcArea.toLowerCase() + '-' + c[1]); } }); }
-      if (cover && $('c-gas').checked && NO_FIRM_YET['c-gas'] && !GAS_AREAS[pcArea]) {
+      if (cover && $('c-gas').checked && NO_FIRM_YET['c-gas'] && !covered('c-gas', pcArea, pcNum)) {
         count('unmet-gas');
         var others = $('c-elec').checked || $('c-epc').checked;
         cover.innerHTML = others
