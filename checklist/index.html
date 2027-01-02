@@ -83,7 +83,7 @@
 <script>(function(){function c(k){try{fetch('https://abacus.jasoncameron.dev/hit/landlordregisterready/'+k,{mode:'no-cors',keepalive:true}).catch(function(){})}catch(e){}}c('checklist-view');
 var q=new URLSearchParams(location.search),f=(q.get('from')||'').replace(/[<>]/g,'').trim().slice(0,60),s=(q.get('src')||'');
 if(f){var b=document.getElementById('ck-from');b.textContent='Passed on to you by '+f+'. The checklist itself is written by Landlord Register Ready.';b.hidden=false;}
-if(/^(acct|agent)-[a-z0-9-]{2,40}$/.test(s)){c('ref-'+s+'-checklist');document.querySelectorAll('a[data-keep]').forEach(function(a){var h=a.getAttribute('href').split('#');a.setAttribute('href',h[0]+'?src='+s+(h[1]?'#'+h[1]:''));});}
+if(/^((acct|agent)-[a-z0-9-]{2,40}|poppadoms)$/.test(s)){c('ref-'+s+'-checklist');document.querySelectorAll('a[data-keep]').forEach(function(a){var h=a.getAttribute('href').split('#');a.setAttribute('href',h[0]+'?src='+s+(h[1]?'#'+h[1]:''));});}
 document.getElementById('ck-print').addEventListener('click',function(){window.print()});})();</script>
 </article></main>
 <footer class="site">
